@@ -23,10 +23,16 @@ jobs:
         run: node -v
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
+
+      - name: Lint source
+        run: npm run lint
 
       - name: Build Next.js site
         run: npm run build
+
+      - name: Validate static export
+        run: npm run validate:export -- --exact-case
 
       - name: Install Firebase CLI
         run: npm install -g firebase-tools

@@ -5,8 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "validate:export": "node scripts/validate-export.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.562.0",

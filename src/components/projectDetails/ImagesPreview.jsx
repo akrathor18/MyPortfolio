@@ -1,4 +1,5 @@
 "use client";
+import Image from 'next/image';
 import { Monitor, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useState } from 'react';
 
@@ -41,31 +42,33 @@ function ImagesPreview({ project }) {
                                 className="group bg-card border border-border rounded-lg overflow-hidden hover:border-primary/50 transition-all duration-300 hover:shadow-lg hover:shadow-primary/5 cursor-pointer text-left"
                             >
                                 {/* Thumbnail */}
-                                <div className="relative aspect-video overflow-hidden bg-muted">
-                                    <img
+                                <span className="relative block aspect-video overflow-hidden bg-muted">
+                                    <Image
                                         src={screenshot.image}
                                         alt={screenshot.title}
-                                        className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                                        fill
+                                        unoptimized
+                                        className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                                     />
-                                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-all duration-300" />
-                                </div>
+                                    <span className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-all duration-300" />
+                                </span>
 
                                 {/* Card Info */}
-                                <div className="p-4">
-                                    <div className="flex items-start justify-between gap-2 mb-2">
-                                        <h3 className="text-lg font-semibold text-foreground group-hover:text-primary transition-colors duration-300 flex-1">
+                                <span className="block p-4">
+                                    <span className="flex items-start justify-between gap-2 mb-2">
+                                        <span className="text-lg font-semibold text-foreground group-hover:text-primary transition-colors duration-300 flex-1">
                                             {screenshot.title}
-                                        </h3>
+                                        </span>
                                         {screenshot.feature && (
                                             <span className="px-2 py-1 text-xs font-semibold bg-primary/10 border border-primary/30 rounded-full text-primary whitespace-nowrap">
                                                 {screenshot.feature}
                                             </span>
                                         )}
-                                    </div>
-                                    <p className="text-sm text-muted-foreground">
+                                    </span>
+                                    <span className="block text-sm text-muted-foreground">
                                         {screenshot.description}
-                                    </p>
-                                </div>
+                                    </span>
+                                </span>
                             </button>
                         ))}
                     </div>
@@ -113,9 +116,12 @@ function ImagesPreview({ project }) {
                         {/* Image Area */}
                         <div className="flex-1 min-h-0 bg-gradient-to-br from-primary/10 via-primary/5 to-background flex items-center justify-center overflow-hidden"
                              style={{ maxHeight: 'calc(90vh - 110px)' }}>
-                            <img
+                            <Image
                                 src={selectedScreenshot.image}
                                 alt={selectedScreenshot.title}
+                                width={selectedScreenshot.width}
+                                height={selectedScreenshot.height}
+                                unoptimized
                                 className="max-w-full max-h-full object-contain"
                                 style={{ display: 'block' }}
                             />

@@ -1,6 +1,6 @@
 'use client';
 
-import { Lightbulb, Brain, Users, MapPin, GraduationCap, Rocket } from 'lucide-react';
+import { Lightbulb, Brain, MapPin, GraduationCap, Rocket } from 'lucide-react';
 
 const stats = [
   { value: '5+', label: 'Projects Built' },
@@ -64,21 +64,21 @@ export default function About() {
             </div>
 
             <p className="text-muted-foreground leading-relaxed mb-4">
-              I'm a self-taught full-stack developer from Chandigarh, wrapping up my final year of a
-              Diploma in Computer Science &amp; Engineering. Most of what I know didn't come from a
+              I&apos;m a self-taught full-stack developer from Chandigarh, wrapping up my final year of a
+              Diploma in Computer Science &amp; Engineering. Most of what I know didn&apos;t come from a
               classroom — it came from late nights debugging, building projects that broke, and
               figuring out why.
             </p>
             <p className="text-muted-foreground leading-relaxed mb-4">
               I gravitate toward backend systems and real-time communication — things like
               WebSockets, REST API design, and database modeling genuinely excite me. But I care
-              just as much about making the frontend feel right, because a product isn't done until
-              it's something people actually enjoy using.
+              just as much about making the frontend feel right, because a product isn&apos;t done until
+              it&apos;s something people actually enjoy using.
             </p>
             <p className="text-muted-foreground leading-relaxed">
-              Right now I'm focused on becoming industry-ready — building full-stack applications
+              Right now I&apos;m focused on becoming industry-ready — building full-stack applications
               that reflect real-world standards, not just tutorial projects. I graduate in about a
-              month and I'm actively looking for my first role where I can contribute, learn fast,
+              month and I&apos;m actively looking for my first role where I can contribute, learn fast,
               and grow.
             </p>
           </div>

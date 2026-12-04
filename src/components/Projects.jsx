@@ -36,7 +36,7 @@ export default function Projects() {
                             My Projects
                         </h2>
                         <p className="text-lg text-muted-foreground">
-                            A collection of projects I've built and learned from
+                            A collection of projects I&apos;ve built and learned from
                         </p>
                     </div>
 

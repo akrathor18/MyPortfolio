@@ -3,7 +3,6 @@ import About from '../components/About';
 import Skills from '../components/Skills';
 import Projects from '../components/Projects';
 import Contact from '../components/Contact';
-import Journey from '../components/Journey';
 
 // JSON-LD structured data — helps Google understand who you are
 // and can trigger a Knowledge Panel in search results
@@ -52,9 +51,7 @@ export default function Home() {
 
       <main className="bg-background text-foreground">
         <Hero />
-        <section id="about">
-          <About />
-        </section>
+        <About />
         <section id="skills">
           <Skills />
         </section>

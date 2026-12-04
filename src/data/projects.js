@@ -46,6 +46,8 @@ export const projectsData = [
                 title: "Dashboard Overview",
                 description: "Displays user statistics, recent activity, quizzes attempted, and quick actions for notes and quizzes.",
                 image: "/Projects/studyhub/dashboard.PNG",
+                width: 1366,
+                height: 679,
                 feature: "User Overview & Analytics"
             },
             {
@@ -53,6 +55,8 @@ export const projectsData = [
                 title: "Notes Explorer",
                 description: "Browse, filter, preview, and download subject-wise notes shared by students.",
                 image: "/Projects/studyhub/notes.PNG",
+                width: 1361,
+                height: 679,
                 feature: "Notes Management"
             },
             {
@@ -60,6 +64,8 @@ export const projectsData = [
                 title: "Create & Upload Notes",
                 description: "Allows users to create notes with subject selection, content editor, and file attachments.",
                 image: "/Projects/studyhub/createnotes.PNG",
+                width: 954,
+                height: 660,
                 feature: "Content Creation"
             },
             {
@@ -67,6 +73,8 @@ export const projectsData = [
                 title: "Quiz Library",
                 description: "Explore quizzes by subject and difficulty level with details like time limit and total questions.",
                 image: "/Projects/studyhub/quiz.PNG",
+                width: 1364,
+                height: 678,
                 feature: "Quiz Discovery"
             },
             {
@@ -74,6 +82,8 @@ export const projectsData = [
                 title: "Quiz Attempt Interface",
                 description: "Interactive MCQ-based quiz interface with progress tracking and time management.",
                 image: "/Projects/studyhub/quizinterface.PNG",
+                width: 1366,
+                height: 682,
                 feature: "Assessment & Interaction"
             },
             {
@@ -81,6 +91,8 @@ export const projectsData = [
                 title: "User Profile & Activity",
                 description: "Shows user information, performance stats, created content, and recent quiz activity.",
                 image: "/Projects/studyhub/profile.png",
+                width: 1366,
+                height: 1298,
                 feature: "User Profile & Progress"
             }
         ],
@@ -172,6 +184,8 @@ learnings: [
             title: "Authentication Page",
             description: "Secure login and registration system with support for OAuth providers and JWT authentication.",
             image: "/Projects/chatspark/login.png",
+            width: 1326,
+            height: 653,
             feature: "Authentication"
         },
         {
@@ -179,6 +193,8 @@ learnings: [
             title: "Conversation Sidebar",
             description: "Displays user conversations, unread message counts, and online presence indicators.",
             image: "/Projects/chatspark/sidebar.png",
+            width: 339,
+            height: 676,
             feature: "Conversation Management"
         },
         {
@@ -186,6 +202,8 @@ learnings: [
             title: "Real-Time Chat Interface",
             description: "Interactive messaging interface supporting instant message delivery and reply functionality.",
             image: "/Projects/chatspark/chat-window.png",
+            width: 978,
+            height: 676,
             feature: "Real-Time Messaging"
         },
         {
@@ -193,6 +211,8 @@ learnings: [
             title: "Code Sharing & Syntax Highlighting",
             description: "Developers can share code snippets directly in chat with automatic syntax highlighting for improved readability and collaboration.",
             image: "/Projects/chatspark/code.png",
+            width: 973,
+            height: 675,
             feature: "Developer-Friendly Messaging"
         },
         {
@@ -200,6 +220,8 @@ learnings: [
             title: "Typing Indicators",
             description: "Shows real-time typing activity to improve communication experience.",
             image: "/Projects/chatspark/typing.png",
+            width: 976,
+            height: 675,
             feature: "Live User Activity"
         },
         {
@@ -207,6 +229,8 @@ learnings: [
             title: "User Profile",
             description: "Manage profile information and account settings.",
             image: "/Projects/chatspark/profile.png",
+            width: 1366,
+            height: 1691,
             feature: "User Management"
         },
     ],
@@ -308,6 +332,8 @@ learnings: [
                 title: "Homepage & Product Listing",
                 description: "Displays featured products with filtering, sorting, and pagination options.",
                 image: "/Projects/urbanmart/homepage.png",
+                width: 1366,
+                height: 2045,
                 feature: "Product Discovery"
             },
             {
@@ -315,6 +341,8 @@ learnings: [
                 title: "Product Details Page",
                 description: "Shows detailed product information with stock validation and quantity selection.",
                 image: "/Projects/urbanmart/product.PNG",
+                width: 890,
+                height: 680,
                 feature: "Product Information & Stock Logic"
             },
             {
@@ -322,6 +350,8 @@ learnings: [
                 title: "Cart & Wishlist",
                 description: "Users can manage cart items, update quantities, and move items to wishlist.",
                 image: "/Projects/urbanmart/cart.PNG",
+                width: 1350,
+                height: 678,
                 feature: "Cart Management"
             },
             {
@@ -329,6 +359,8 @@ learnings: [
                 title: "Checkout Flow",
                 description: "Structured checkout system with order summary and validation before order creation.",
                 image: "/Projects/urbanmart/checkout.png",
+                width: 1366,
+                height: 1577,
                 feature: "Order Processing"
             },
             {
@@ -336,6 +368,8 @@ learnings: [
                 title: "Secure Payment Integration (Razorpay)",
                 description: "Integrated Razorpay checkout for secure online payments with backend verification and order status updates.",
                 image: "/Projects/urbanmart/payment.PNG",
+                width: 1366,
+                height: 681,
                 feature: "Payment Processing & Order Lifecycle"
             },
             {
@@ -343,6 +377,8 @@ learnings: [
                 title: "User Profile Dashboard",
                 description: "Displays user account details, personal information, and quick access to order history and account settings.",
                 image: "/Projects/urbanmart/profile.png",
+                width: 1366,
+                height: 1345,
                 feature: "User Account Management"
             },
             {
@@ -350,6 +386,8 @@ learnings: [
                 title: "Order History",
                 description: "Shows a list of all previous orders with status indicators (CREATED, PAID, FAILED, EXPIRED) and summary details.",
                 image: "/Projects/urbanmart/orderHistory.PNG",
+                width: 1341,
+                height: 675,
                 feature: "Order Tracking & Status Overview"
             },
             {
@@ -357,6 +395,8 @@ learnings: [
                 title: "Order Details View",
                 description: "Detailed breakdown of a selected order including products, quantity, pricing, payment status, and timestamps.",
                 image: "/Projects/urbanmart/orderDetails.png",
+                width: 1366,
+                height: 2008,
                 feature: "Order Lifecycle & Transaction Insights"
             }
         ],
@@ -437,6 +477,8 @@ learnings: [
                 title: "Inventory Dashboard",
                 description: "Provides a real-time overview of stock levels, products, categories, low-stock alerts, and recent inventory activity.",
                 image: "/Projects/inventlabs/dashboard.PNG",
+                width: 1366,
+                height: 682,
                 feature: "Inventory Analytics"
             },
             {
@@ -444,6 +486,8 @@ learnings: [
                 title: "Inventory Management",
                 description: "Manage products with stock levels, categories, thresholds, and real-time status indicators.",
                 image: "/Projects/inventlabs/inventory.PNG",
+                width: 1360,
+                height: 633,
                 feature: "Product & Stock Management"
             },
             {
@@ -451,6 +495,8 @@ learnings: [
                 title: "Add New Product",
                 description: "Form to add new products with SKU, barcode, category, stock quantity, threshold alerts, and expiry date support.",
                 image: "/Projects/inventlabs/addproducts.png",
+                width: 1366,
+                height: 928,
                 feature: "Product Creation"
             },
             {
@@ -458,6 +504,8 @@ learnings: [
                 title: "Category Management",
                 description: "Create and manage product categories to organize inventory efficiently.",
                 image: "/Projects/inventlabs/category.PNG",
+                width: 1366,
+                height: 646,
                 feature: "Category Organization"
             },
             {
@@ -465,6 +513,8 @@ learnings: [
                 title: "Inventory Logs",
                 description: "Tracks all inventory movements such as stock additions, removals, and updates with user and timestamp details.",
                 image: "/Projects/inventlabs/inventorylogs.png",
+                width: 1366,
+                height: 679,
                 feature: "Audit & Tracking"
             },
             {
@@ -472,6 +522,8 @@ learnings: [
                 title: "Reports & Analytics",
                 description: "Visual analytics including stock distribution, deficit analysis, and product-wise inventory reports.",
                 image: "/Projects/inventlabs/reports.png",
+                width: 1366,
+                height: 1358,
                 feature: "Reporting & Insights"
             }
         ],
@@ -538,6 +590,8 @@ learnings: [
                 title: "Home Page",
                 description: "Landing page showcasing featured products, key benefits like free shipping and secure payments, and a clear call-to-action.",
                 image: "/Projects/shophub/home.PNG",
+                width: 1366,
+                height: 681,
                 feature: "Product Discovery"
             },
             {
@@ -545,6 +599,8 @@ learnings: [
                 title: "Product Listing",
                 description: "Browse all products with category filters, price range selection, sorting options, and wishlist support.",
                 image: "/Projects/shophub/products.PNG",
+                width: 1366,
+                height: 677,
                 feature: "Product Browsing & Filtering"
             },
             {
@@ -552,6 +608,8 @@ learnings: [
                 title: "Product Categories",
                 description: "Explore products by category such as Audio, Wearables, and Accessories for easier navigation.",
                 image: "/Projects/shophub/categories.PNG",
+                width: 1365,
+                height: 675,
                 feature: "Category-Based Navigation"
             },
             {
@@ -559,6 +617,8 @@ learnings: [
                 title: "Shopping Cart",
                 description: "View selected products, adjust quantities, remove items, and see real-time price calculations.",
                 image: "/Projects/shophub/cart.PNG",
+                width: 1366,
+                height: 677,
                 feature: "Cart Management"
             },
             {
@@ -566,6 +626,8 @@ learnings: [
                 title: "Checkout Page",
                 description: "Secure checkout flow with shipping details, GST calculation, order summary, and payment confirmation.",
                 image: "/Projects/shophub/checkout.PNG",
+                width: 1366,
+                height: 679,
                 feature: "Order Processing"
             },
             {
@@ -573,6 +635,8 @@ learnings: [
                 title: "User Profile",
                 description: "Manage personal information, address details, and account settings from a centralized profile page.",
                 image: "/Projects/shophub/profile.PNG",
+                width: 1358,
+                height: 678,
                 feature: "User Account Management"
             },
             {
@@ -580,6 +644,8 @@ learnings: [
                 title: "Contact & Support",
                 description: "Contact page with business details and a support form for customer inquiries.",
                 image: "/Projects/shophub/contact.PNG",
+                width: 1366,
+                height: 677,
                 feature: "Customer Support"
             }
         ],

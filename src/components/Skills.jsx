@@ -113,12 +113,12 @@ export default function Skills() {
     const Icon = skillIcons[skill];
     const isHovered = hoveredSkill === skill;
     return (
-      <div
+      <li
         className="relative"
         onMouseEnter={() => setHoveredSkill(skill)}
         onMouseLeave={() => setHoveredSkill(null)}
       >
-        <li className="flex items-center gap-3 text-muted-foreground text-sm hover:text-foreground transition-colors duration-300 cursor-pointer">
+        <div className="flex items-center gap-3 text-muted-foreground text-sm hover:text-foreground transition-colors duration-300 cursor-pointer">
           {/* Icon box — larger for core skills */}
           <div
             className={`flex items-center justify-center rounded-lg bg-primary/10 border border-primary/20 transition-all duration-300 flex-shrink-0 ${
@@ -130,7 +130,7 @@ export default function Skills() {
           <span className={`transition-all duration-200 ${isHovered ? 'font-semibold text-foreground' : ''}`}>
             {skill}
           </span>
-        </li>
+        </div>
 
         {/* Tooltip — always above */}
         {isHovered && skillDescriptions[skill] && (
@@ -139,7 +139,7 @@ export default function Skills() {
             <div className="absolute top-full left-4 w-0 h-0 border-l-4 border-r-4 border-t-4 border-l-transparent border-r-transparent border-t-primary/30" />
           </div>
         )}
-      </div>
+      </li>
     );
   };
 

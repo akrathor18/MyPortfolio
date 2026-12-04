@@ -32,14 +32,14 @@ export default function NotFound() {
             Page Not Found
           </h2>
           <p className="text-lg text-muted-foreground mb-8 max-w-xl mx-auto leading-relaxed">
-            Oops! It looks like you've ventured into uncharted territory. The page you're looking for doesn't exist or has been moved.
+            Oops! It looks like you&apos;ve ventured into uncharted territory. The page you&apos;re looking for doesn&apos;t exist or has been moved.
           </p>
 
           {/* Search Suggestion */}
           <div className="bg-card border border-border rounded-lg p-6 mb-8">
             <div className="flex items-center gap-3 text-muted-foreground mb-3">
               <Search className="w-5 h-5" />
-              <p className="text-sm">Here's what you can do:</p>
+              <p className="text-sm">Here&apos;s what you can do:</p>
             </div>
             <ul className="text-left text-sm text-muted-foreground space-y-2">
               <li className="flex items-start gap-2">

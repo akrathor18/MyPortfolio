@@ -2,7 +2,7 @@ import { use } from 'react';
 import Link from 'next/link';
 import { projectsData, projects } from '@/data/projects';
 import Projecet404 from '@/components/Projecet404.jsx';
-import { ArrowLeft, Github, ExternalLink, Code, Eye, AlertCircle, Lightbulb, UserCheck, CheckCircle2, Heart, Monitor, X, ChevronLeft, ChevronRight, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, Github, ExternalLink, Code, Eye, AlertCircle, Lightbulb, UserCheck, CheckCircle2, Heart, ChevronLeft, ChevronRight, ArrowUpRight } from 'lucide-react';
 import ImagesPreview from '@/components/projectDetails/ImagesPreview.jsx';
 export function generateStaticParams() {
     return projects.map((project) => ({

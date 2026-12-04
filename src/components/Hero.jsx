@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ChevronDown, Code2, ArrowRight, Download, Github, Linkedin, Dot } from 'lucide-react';
+import { ChevronDown, Code2, ArrowRight, Download, Github, Linkedin } from 'lucide-react';
 import AnimatedBackground from './AnimatedBackground';
 import { useEffect, useState } from 'react';
 
@@ -74,7 +74,7 @@ export default function Hero() {
 
         {/* Main Heading */}
         <h1 className="text-5xl md:text-7xl font-bold text-foreground mb-4 leading-tight">
-          Hi, I'm{' '}
+          Hi, I&apos;m{' '}
           <span className="bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">
             Ashish Kumar
           </span>
