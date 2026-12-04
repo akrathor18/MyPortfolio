@@ -33,6 +33,23 @@ Record significant changes under Added, Changed, Fixed, Removed or Security. Inc
 - Verified that the production workflow runs only on pushes to `master`. Validation ran locally without Firebase or deployment credentials.
 - Linux `npm ci` reported 17 advisories (1 low, 3 moderate, 11 high and 2 critical), whereas the earlier Windows audit reported none. No dependency changes were made.
 
+### Phase 2 content modernization
+- Rendered the Full-Stack Developer role in the initial homepage HTML and aligned search descriptions, social metadata and the Person JSON-LD with the visible profile.
+- Updated About with the completed diploma, 81.9% overall and approximately six months of industrial training at IndyBytes, Mohali. Exact dates, official title and publishable responsibilities remain pending. Journey stays inactive.
+- Updated skill categories, contact copy and the StudyHub, ChatSpark and UrbanMart summaries. Recorded source evidence in CONTENT.md. Removed stale student and availability copy, unsupported profile counts, production-readiness claims in the featured summaries and UrbanMart's development-hours estimate.
+- Preserved all three GitHub resume anchors, project routes, source and live links, and asset references. No dependencies changed. The unresolved Linux dependency advisories remain a separate pre-release task in the roadmap.
+
+- Phase 2 Windows lint, production build, static export validation and whitespace checks passed. The export validated all five project routes and 51 assets. Generated HTML checks confirmed the visible role, education, training, skills, featured summaries, metadata and JSON-LD. A fresh Linux exact-case build and browser interaction checks were outside this validation run.
+
+### Phase 3 UI/UX planning
+
+- Completed the documentation phase for the owner-approved monochrome bento direction and both themes. Specified color roles with calculated contrast, Geist type, spacing, motion and component states in [Design system](DESIGN_SYSTEM.md).
+- Recorded the recruiter journey, interaction contracts and accessibility requirements in [UI/UX](UI_UX.md). Added desktop, tablet and mobile homepage and detail wireframes in [Layout blueprint](UI_BLUEPRINT.md).
+- Compared contribution data sources, theme implementations and diagram rendering approaches in [Architecture](ARCHITECTURE.md). Recommended a build-time public-visibility calendar snapshot, native theme controls and static SVG with equivalent text. New credentials, collection and publishing are pending separate decisions.
+- Documented source findings, component reuse, Phase 4 batches, acceptance criteria and rollback in [Implementation plan](IMPLEMENTATION_PLAN.md). Updated the [roadmap](ROADMAP.md) with the approval gate and Phase 5 verification scope.
+- Reviewed repository sources, screenshot paths and sizes, and calculated contrast for the proposed solid color pairs. No application implementation, build, export, browser session or assistive-technology test was part of this documentation phase. Phase 4 awaits explicit owner approval.
+- Validation passed for `git diff --check`, the new documents' whitespace, relative documentation links and all five selected preview paths with exact spelling and case. A working-tree checksum comparison against the start of Phase 3 found changes only to the seven requested documents, preserving earlier Phase 2 edits.
+
 ### Remaining issues
 - Browser download behavior for the existing resume link remains unverified. The PDF and download controls were preserved.
-- Browser interaction, responsive, contrast, lightbox keyboard behavior, SEO and performance work remain for their designated phases. The proposed visual direction still requires approval.
+- Browser interaction, responsive layout, rendered contrast, lightbox keyboard behavior, SEO and performance checks remain for their designated phases. The 17 Linux dependency advisories remain a separate pre-release task.

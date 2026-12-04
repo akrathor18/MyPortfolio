@@ -15,11 +15,14 @@ const geistMono = Geist_Mono({
 
 const SITE_URL = 'https://ashish-codes.web.app';
 
+const PROFILE_TITLE = 'Ashish Kumar | Full-Stack Developer';
+const PROFILE_DESCRIPTION =
+  'Ashish Kumar is a full-stack developer from Chandigarh building web applications with React, Next.js, Node.js, MongoDB, and PostgreSQL.';
+
 export const metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'Ashish Kumar | Full Stack Developer Portfolio',
-  description:
-    'Ashish Kumar — Full Stack Developer from Chandigarh. Building real-world apps with MERN, Next.js, Socket.IO, PostgreSQL & more. Final-year Diploma graduate, actively seeking opportunities.',
+  title: PROFILE_TITLE,
+  description: PROFILE_DESCRIPTION,
   keywords: [
     'Ashish Kumar',
     'Ashish Full Stack Developer',
@@ -49,15 +52,14 @@ export const metadata = {
     type: 'website',
     url: SITE_URL,
     siteName: 'Ashish Kumar — Portfolio',
-    title: 'Ashish Kumar | Full Stack Developer',
-    description:
-      'Full Stack Developer from Chandigarh building real-world apps with MERN, Next.js & Socket.IO. Final-year graduate, open to opportunities.',
+    title: PROFILE_TITLE,
+    description: PROFILE_DESCRIPTION,
     images: [
       {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Ashish Kumar — Full Stack Developer Portfolio',
+        alt: 'Ashish Kumar — Full-Stack Developer Portfolio',
       },
     ],
   },
@@ -67,9 +69,8 @@ export const metadata = {
     card: 'summary_large_image',
     site: '@iam_ashish_dev',
     creator: '@iam_ashish_dev',
-    title: 'Ashish Kumar | Full Stack Developer',
-    description:
-      'Full Stack Developer from Chandigarh building real-world apps with MERN, Next.js & Socket.IO. Final-year graduate, open to opportunities.',
+    title: PROFILE_TITLE,
+    description: PROFILE_DESCRIPTION,
     images: ['/og-image.png'],
   },
 };

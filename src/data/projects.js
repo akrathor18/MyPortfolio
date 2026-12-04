@@ -12,21 +12,19 @@ export const projectsData = [
         title: 'StudyHub',
         year: '2025–2026',
         description:
-            'A student-focused web platform for sharing study notes and practicing MCQ-based quizzes for selected subjects.',
+            'A student platform for sharing study notes, taking quizzes, and tracking learning activity.',
         problem:
             'Students often struggle to find organized study notes and reliable self-assessment tools in one place, especially for specific subjects.',
         solution:
             'Built a centralized platform where students can access subject-wise notes, take quizzes, and track their learning activity through a clean and simple interface.',
         whyBuilt: "I built StudyHub after noticing how difficult it was for students to manage notes and self-assessment in one place. This project allowed me to apply full-stack concepts while solving a real problem faced by students.",
         longDescription:
-            'StudyHub is a web application designed to help students learn more effectively by combining note-sharing and quiz-based self-assessment. The platform focuses on simplicity and usability, allowing students to quickly find relevant notes and test their understanding using MCQs. It was built as a college minor project with an emphasis on practical features and clean UI.',
+            'Students can sign in, upload and search notes by subject, create and take quizzes, and review activity and streaks. Redis caches note queries and rate-limits authentication attempts.',
         features: [
-            'Subject-wise note sharing',
-            'MCQ-based quizzes for self-assessment',
-            'Simple and clean user interface',
+            'Authenticated note uploads and search',
+            'Quiz creation, attempts, and activity tracking',
+            'Redis note caching and authentication rate limiting',
             'Responsive design for mobile and desktop',
-            'Easy navigation between notes and quizzes',
-            'Basic user activity tracking',
         ],
         challenges: [
             'Designing a clear structure for notes and quizzes',
@@ -125,7 +123,7 @@ export const projectsData = [
     title: 'ChatSpark',
     year: '2026',
     description:
-        'A modern real-time chat application that enables instant messaging, user presence tracking, authentication, and seamless communication through WebSockets.',
+        'A real-time messaging app with Socket.IO, OAuth sign-in, and server-side message encryption.',
 
     problem:
         'Many messaging platforms are either overly complex, resource-heavy, or lack customization opportunities for learning real-time application development. Building a scalable chat system involves challenges such as real-time communication, state synchronization, authentication, and user experience.',
@@ -137,14 +135,12 @@ export const projectsData = [
         "I built ChatSpark to gain hands-on experience with real-time systems and WebSocket communication. I wanted to understand how modern messaging platforms work behind the scenes, including authentication, socket management, conversation handling, and real-time updates.",
 
     longDescription:
-        'ChatSpark is a real-time messaging platform inspired by modern communication applications. It enables users to connect, exchange messages instantly, view typing indicators, track online presence, and manage conversations in a clean and responsive interface. The project focuses on performance, scalability, and user experience while implementing industry-standard practices such as JWT authentication, OAuth integration, and Socket.IO-powered communication.',
+        'ChatSpark uses Socket.IO for messaging, presence, typing indicators, and read receipts. It supports OAuth sign-in, renders long conversation histories with a virtualized message list, and encrypts message bodies on the server before storing them.',
 
 features: [
-    'Real-time messaging with Socket.IO',
-    'User authentication and authorization',
-    'Google OAuth and GitHub OAuth login',
-    'Online and offline user presence tracking',
-    'Typing indicators',
+    'Socket.IO messaging, presence, and typing indicators',
+    'Authentication with Google and GitHub OAuth',
+    'Read receipts, virtualized history, and server-side encryption',
     'Message reply functionality',
     'Unread message counters',
     'Conversation management',
@@ -238,7 +234,7 @@ learnings: [
     role: 'Full Stack Developer',
 
     roleDescription:
-        'Built ChatSpark as a solo full-stack project from concept to deployment. Designed the frontend architecture, developed backend APIs, implemented real-time communication using Socket.IO, integrated authentication providers, and managed database design. Focused on creating a scalable and production-ready messaging platform.',
+        'Built ChatSpark as a solo full-stack project from concept to deployment. Designed the frontend architecture, developed backend APIs, implemented real-time communication using Socket.IO, integrated authentication providers, and managed database design.',
 
     responsibilities: [
         'Designed and developed the frontend using Next.js and TypeScript',
@@ -282,7 +278,7 @@ learnings: [
         title: 'UrbanMart',
         year: '2026',
         description:
-            'A full-stack production-style e-commerce platform with advanced filtering, cart & wishlist management, Razorpay payment integration, and a complete order lifecycle system.',
+            'A full-stack e-commerce project with cart and wishlist management, Razorpay checkout, and order tracking.',
 
         problem:
             'Many beginner e-commerce projects focus only on UI and basic CRUD operations, lacking real-world features like stock validation, secure payment processing, structured order states, and scalable database design.',
@@ -291,20 +287,19 @@ learnings: [
             'Built a complete e-commerce system with structured relational schema, stock-aware cart logic, secure Razorpay payment integration with backend verification, order lifecycle management, server-side filtering & pagination, and clean state handling to simulate real-world business logic.',
 
         whyBuilt:
-            "I built UrbanMart to go beyond a basic shopping website and understand how real e-commerce systems work internally. I wanted to design proper database relationships, implement secure payment verification, handle order states correctly, and build production-level backend logic instead of just focusing on UI.",
+            "I built UrbanMart to go beyond a basic shopping website and understand how real e-commerce systems work internally. I wanted to design proper database relationships, implement secure payment verification, handle order states correctly, and connect checkout and order state to inventory updates.",
 
         longDescription:
-            'UrbanMart is a full-stack e-commerce application designed to simulate real-world online shopping platforms. It includes advanced filtering, sorting, server-side pagination, stock validation before checkout, wishlist functionality, and structured order creation. Razorpay is integrated for secure online payments with backend signature verification and order status updates. The backend is built using Node.js with Prisma ORM and PostgreSQL, ensuring a relational and scalable database design. This project helped me understand payment gateway integration, business logic implementation, and handling complex user flows like cart management and transaction states.',
+            'UrbanMart uses Prisma and PostgreSQL to manage products, orders, and inventory. Shoppers can save items to a wishlist, manage their cart, and check out with Razorpay. The backend verifies payments and updates order status and stock.',
 
         features: [
+            'Cart and wishlist management',
+            'Razorpay checkout and server-side payment verification',
+            'Order management and stock updates with Prisma and PostgreSQL',
             'Advanced product filtering and sorting',
             'Server-side pagination for performance optimization',
             'Stock-aware quantity selection and validation',
-            'Cart and wishlist management',
-            'Complete checkout and order creation flow',
-            'Razorpay payment gateway integration',
-            'Backend signature verification for secure payment validation',
-            'Structured order lifecycle (CREATED → PENDING_PAYMENT → PAID → FAILED → EXPIRED)',
+            'Order status tracking through checkout and payment',
             'Secure authentication with JWT',
         ],
 
@@ -432,7 +427,7 @@ learnings: [
         },
 
         stats: {
-            duration: '2 weeks (~120+ focused development hours)',
+            duration: '2 weeks',
             teamSize: 'Solo',
             status: 'Completed',
         },

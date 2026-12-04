@@ -3,72 +3,20 @@
 import Link from 'next/link';
 import { ChevronDown, Code2, ArrowRight, Download, Github, Linkedin } from 'lucide-react';
 import AnimatedBackground from './AnimatedBackground';
-import { useEffect, useState } from 'react';
-
-const ROLES = [
-  'Full Stack Developer',
-  'MERN Stack Developer',
-  'Next.js Developer',
-  'React Developer',
-  'Backend Developer',
-];
-
-function useTypewriter(words, typingSpeed = 80, deletingSpeed = 45, pauseMs = 1600) {
-  const [display, setDisplay] = useState('');
-  const [wordIndex, setWordIndex] = useState(0);
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  useEffect(() => {
-    const current = words[wordIndex % words.length];
-
-    const tick = () => {
-      if (!isDeleting) {
-        setDisplay(current.substring(0, display.length + 1));
-        if (display.length + 1 === current.length) {
-          setTimeout(() => setIsDeleting(true), pauseMs);
-          return;
-        }
-      } else {
-        setDisplay(current.substring(0, display.length - 1));
-        if (display.length - 1 === 0) {
-          setIsDeleting(false);
-          setWordIndex((i) => i + 1);
-          return;
-        }
-      }
-    };
-
-    const timeout = setTimeout(tick, isDeleting ? deletingSpeed : typingSpeed);
-    return () => clearTimeout(timeout);
-  }, [display, isDeleting, wordIndex, words, typingSpeed, deletingSpeed, pauseMs]);
-
-  return display;
-}
 
 export default function Hero() {
-  const role = useTypewriter(ROLES);
-
   return (
     <section className="min-h-screen flex items-center justify-center px-6 py-20 bg-background relative overflow-hidden">
       {/* Enhanced Animated Background */}
       <AnimatedBackground />
       <div className="max-w-3xl mx-auto text-center relative z-10">
 
-        {/* Top badges row */}
+        {/* Location */}
         <div className="mb-6 flex flex-wrap items-center justify-center gap-3">
-          {/* Welcome badge */}
+          {/* Location badge */}
           <div className="inline-flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-primary bg-primary/10 rounded-full hover:bg-primary/20 transition-all duration-300 group cursor-default">
             <Code2 className="w-4 h-4 group-hover:rotate-12 transition-transform duration-300" />
-            <span>Welcome to my portfolio</span>
-          </div>
-
-          {/* Open to work badge */}
-          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 rounded-full">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
-            </span>
-            Available for opportunities
+            <span>Chandigarh, India</span>
           </div>
         </div>
 
@@ -80,23 +28,17 @@ export default function Hero() {
           </span>
         </h1>
 
-        {/* Typewriter role */}
+        {/* Professional role */}
         <div className="mb-6 h-10 flex items-center justify-center">
           <p className="text-xl md:text-2xl text-muted-foreground font-medium">
-            <span className="text-primary font-bold">{role}</span>
-            <span className="inline-block w-0.5 h-6 bg-primary ml-1 align-middle animate-pulse" />
+            <span className="text-primary font-bold">Full-Stack Developer</span>
           </p>
         </div>
 
-        {/* Learn · Build · Improve pill */}
-        <span className="mb-6 inline-flex items-center gap-2 px-3 py-1.5 text-sm border border-border text-foreground font-semibold rounded-lg hover:bg-card transition-all duration-300 hover:border-primary/50 hover:scale-105">
-          Learn • Build • Improve
-        </span>
-
         {/* Description */}
         <p className="text-lg text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed mt-4">
-          I build fast, scalable web applications with modern technologies. Passionate about creating
-          seamless user experiences and clean, maintainable code.
+          I build web applications with React, Next.js, and Node.js, connecting interfaces to
+          APIs and databases such as MongoDB and PostgreSQL.
         </p>
 
         {/* CTA Buttons */}

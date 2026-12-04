@@ -43,7 +43,7 @@ export default function Contact() {
             Get In Touch
           </h2>
           <p className="text-lg text-muted-foreground">
-            Let&apos;s collaborate and build something amazing together
+            Contact me about developer roles or my projects.
           </p>
         </div>
 
@@ -80,7 +80,7 @@ export default function Contact() {
         {/* Direct Message */}
         <div className="flex flex-col justify-center items-center bg-linear-to-r from-primary/10 to-primary/5 border border-primary/30 rounded-lg p-8 text-center hover:border-primary/50 hover:bg-linear-to-r hover:from-primary/15 hover:to-primary/10 transition-all duration-300 hover:shadow-lg">
           <p className="text-muted-foreground mb-4">
-            Interested in working together? I&apos;m always open to discussing new projects.
+            Email is the best way to reach me directly.
           </p>
           <a
             href="https://mail.google.com/mail/?view=cm&to=ashishk.codes@gmail.com"

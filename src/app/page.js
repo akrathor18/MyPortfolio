@@ -12,9 +12,9 @@ const jsonLd = {
   name: 'Ashish Kumar',
   url: 'https://ashish-codes.web.app',
   image: 'https://ashish-codes.web.app/og-image.png',
-  jobTitle: 'Full Stack Developer',
+  jobTitle: 'Full-Stack Developer',
   description:
-    'Full Stack Developer from Chandigarh specializing in MERN stack, Next.js, and real-time systems. Final-year Diploma in CS & Engineering graduate.',
+    'Full-stack developer from Chandigarh building web applications with React, Next.js, Node.js, MongoDB, and PostgreSQL.',
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Chandigarh',

@@ -1,42 +1,61 @@
 # Portfolio content — factual reference
 
-Status: based on previously supplied information, not a fresh repository or employment verification. Confirm current details before publishing. Do not publish private contact details without approval.
+The profile and skill list below were supplied by the owner for Phase 2. Featured project summaries are based on their source repositories. Deployment behavior and usage metrics require separate verification.
 
-## Profile
+## Professional profile
+
 - Name: Ashish Kumar
-- Positioning: Full-stack developer, early career; React, Next.js, Node.js and databases.
-- Education: Diploma in Computer Science Engineering, CCET (Diploma Wing), Chandigarh; PSBTE; reported completed in 2026 with 81.9% overall.
-- Industrial training: Web Developer trainee at IndyBytes, Mohali, approximately six months in 2026. Confirm exact dates, official title and permitted responsibilities before publication.
-- Suggested headline: Full-Stack Developer | React, Next.js & Node.js
-- Suggested summary: I build full-stack web applications with a focus on practical features, reliable APIs and thoughtful user experiences. My projects explore real-time communication, authentication, database design and performance optimization.
+- Headline: Full-Stack Developer
+- Location: Chandigarh, India
+- Focus: Building web applications with React, Next.js and Node.js, connecting interfaces to APIs and databases such as MongoDB and PostgreSQL.
+- Education: Diploma in Computer Science Engineering, Chandigarh College of Engineering and Technology (Diploma Wing), completed in 2026 with 81.9% overall.
+- Industrial training: Approximately six months at IndyBytes, Mohali.
+
+### Experience copy
+
+"I completed approximately six months of industrial training at IndyBytes in Mohali. My focus is full-stack web development, from building interfaces to designing APIs and working with databases."
+
+The existing Journey component is a personal learning timeline and is inactive. It could support a factual experience timeline after the owner approves placement and entries. Phase 2 uses the existing About section.
+
+### Owner confirmation needed
+
+- Confirm the official training title, dates, and responsibilities that may be published. The training summary omits these details.
+- Confirm current availability before adding an availability claim. Review the already-public contact address before changing it.
+- Confirm any project usage, duration, and performance metrics before adding them to the featured summaries. The reported StudyHub active-user count and UrbanMart development-hours estimate are withheld.
 
 ## Skills
-Frontend: React, Next.js, JavaScript, TypeScript, Tailwind CSS.
-Backend: Node.js, Express, REST APIs, JWT, Socket.IO.
-Data: MongoDB, PostgreSQL, Mongoose, Prisma, Redis.
-Tools/platforms: Git, GitHub, Docker, Postman, Cloudinary, Firebase, Render, Vercel.
-Only list technologies the developer can discuss confidently; verify current usage.
+
+- Frontend: HTML, CSS, JavaScript, TypeScript, React.js, Next.js, Tailwind CSS.
+- Backend: Node.js, Express.js, REST APIs, Socket.IO, JWT authentication.
+- Databases and data management: MongoDB, PostgreSQL, Redis, Mongoose, Prisma.
+- Tools and platforms: Git, GitHub, Docker, Postman, Firebase, Render, Vercel, Cloudinary.
 
 ## Featured projects
 
 ### StudyHub
-Student notes and quiz platform. React/Vite, Express, MongoDB, Cloudinary. Features include notes upload/search, quizzes, activity tracking, streaks and profiles. Redis caching and authentication rate limiting were reported implemented; verify current code and cache invalidation behavior. A previously reported 60+ active users figure requires confirmation of definition and measurement before publication.
+
+Student notes and quiz platform built with React, Express, MongoDB, and Cloudinary. Verified authentication, notes management, quizzes, activity and streak tracking, Redis note caching, and Redis-backed authentication rate limiting.
+
+- Source evidence: [note cache](https://github.com/akrathor18/Note-sharing-app/blob/3477ad860e714fb3ed674db750c95fc635fb9945/backend/controllers/notes.controller.js), [authentication routes](https://github.com/akrathor18/Note-sharing-app/blob/3477ad860e714fb3ed674db750c95fc635fb9945/backend/routes/auth.routes.js), and the [repository README](https://github.com/akrathor18/Note-sharing-app/blob/3477ad860e714fb3ed674db750c95fc635fb9945/README.md).
 - Live: https://studyhub-dev.web.app/
-- Source: https://github.com/akrathor18/Note-sharing-app
 
 ### ChatSpark
-Real-time messaging application using Next.js, TypeScript, Express, MongoDB and Socket.IO. Reported features include OAuth, JWT, presence, typing indicators, read receipts, replies, message virtualization and server-side AES-256-GCM encryption. Do not describe server-side encryption as end-to-end encryption. Verify feature status before publishing.
+
+Real-time messaging app built with Next.js, TypeScript, Express, MongoDB, and Socket.IO. Verified OAuth, presence, typing indicators, read receipts, and virtualized messages. Message bodies are encrypted on the server before storage using AES-256-GCM.
+
+- Source evidence: [repository README](https://github.com/akrathor18/ChatSpark/blob/68586fd3ec60b208c605cb6aad22c50fb13c2b9c/README.md), [message service](https://github.com/akrathor18/ChatSpark/blob/68586fd3ec60b208c605cb6aad22c50fb13c2b9c/server/src/services/message.service.ts), and [encryption implementation](https://github.com/akrathor18/ChatSpark/blob/68586fd3ec60b208c605cb6aad22c50fb13c2b9c/server/src/utils/encryption.ts).
 - Live: https://chatspark-dev.vercel.app/
-- Source: https://github.com/akrathor18/ChatSpark
 
 ### UrbanMart
-E-commerce application using React, Express, Prisma, PostgreSQL and Razorpay. Reported features include product browsing, cart, wishlist, checkout, payment verification, order snapshots and inventory updates. Do not claim real commercial transactions or production-scale traffic without evidence.
+
+Full-stack e-commerce project built with React, Express, Prisma, and PostgreSQL. Verified cart, wishlist, checkout, Razorpay payment verification, order management, and stock updates. Commercial transactions and production-scale traffic are outside the verified scope.
+
+- Source evidence: [repository README](https://github.com/akrathor18/urbanmart/blob/ffb6186ffb3fee161acd76f64746dccc6d22b1d7/README.md), [payment service](https://github.com/akrathor18/urbanmart/blob/ffb6186ffb3fee161acd76f64746dccc6d22b1d7/server/src/services/payment.service.js), and [order service](https://github.com/akrathor18/urbanmart/blob/ffb6186ffb3fee161acd76f64746dccc6d22b1d7/server/src/services/order.service.js).
 - Live: https://urbanmart-dev.web.app/
-- Source: https://github.com/akrathor18/urbanmart
 
 ### Other projects
-InventLabs: hackathon inventory management application; reported Next.js, Express, Prisma and Socket.IO, role-based access and analytics. Verify naming, links and current features.
-ShopHub: inspect repository and existing content before writing descriptions.
+
+InventLab and ShopHub retain their existing portfolio entries. Their case-study reviews are outside Phase 2.
 
 ## Links
 - Portfolio: https://ashish-codes.web.app/
