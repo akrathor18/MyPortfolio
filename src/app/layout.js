@@ -1,5 +1,6 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import "./creative.css";
 import Navigation from "../components/Navigation";
 import Footer from "../components/Footer";
 import { themeInitializer } from "../lib/theme";

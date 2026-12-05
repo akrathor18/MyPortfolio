@@ -51,14 +51,14 @@ export default function Home() {
 
       <main id="main-content" tabIndex={-1} className="bg-background text-foreground">
         <Hero />
-        <About />
+        <Projects />
         <section id="skills" tabIndex={-1} aria-labelledby="skills-heading">
           <Skills />
         </section>
+        <About />
         {/* <section id="journey">
           <Journey />
         </section> */}
-        <Projects />
         <Contact />
       </main>
     </>

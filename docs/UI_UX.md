@@ -1,5 +1,7 @@
 # Portfolio interaction specification
 
+Phase 4.3R adopts the [owner-approved visual reference](design/hero-reference.png). Use open typography beside a static editor illustration, emerald accents and a compact native theme control. Keep the editor and orbital icons out of keyboard and screen-reader navigation. The Projects section follows the introduction. The card treatments below apply selectively, as the earlier boxed hero was rejected for looking like a dashboard.
+
 The owner approved an asymmetric monochrome bento layout, both themes, restrained motion, a dedicated experience section, homepage screenshots, case studies with architecture diagrams, GitHub activity, project filters, grid and timeline views, sticky navigation and back-to-top. Education belongs in a compact card. The page order, control behavior and measurements below are recommendations for implementation approval. [Wireframes by viewport](UI_BLUEPRINT.md) · [Current component evidence and delivery plan](IMPLEMENTATION_PLAN.md)
 
 ## Recruiter paths and content

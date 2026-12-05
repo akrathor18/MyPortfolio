@@ -1,61 +1,86 @@
-'use client';
-
 import Link from 'next/link';
-import { ChevronDown, Code2, ArrowRight, Download, Github, Linkedin } from 'lucide-react';
-import AnimatedBackground from './AnimatedBackground';
+import { ArrowRight, CodeXml, Download, Github, Linkedin, Mail } from 'lucide-react';
+import { FaReact, FaNodeJs } from 'react-icons/fa';
+import { SiNextdotjs, SiMongodb, SiPostgresql } from 'react-icons/si';
+import { projects } from '../data/projects';
+
+const technologies = [
+  ['react', FaReact],
+  ['next', SiNextdotjs],
+  ['node', FaNodeJs],
+  ['mongo', SiMongodb],
+  ['postgres', SiPostgresql],
+];
+
+const sample = [
+  [<><b>export default function</b> <i>Home</i>() {'{'}</>],
+  [<>  <b>return</b> (</>],
+  [<>    &lt;<i>main</i>&gt;</>],
+  ...['Hero', 'Projects', 'Skills', 'About', 'Contact'].map(name => [<>      &lt;<em>{name}</em> /&gt;</>]),
+  [<>    &lt;/<i>main</i>&gt;</>],
+  [<>  );</>],
+  [<>{'}'}</>],
+];
+
+function DeveloperIllustration() {
+  return (
+    <div className="developer-stage" aria-hidden="true">
+      <svg className="developer-orbit" viewBox="0 0 640 420" fill="none">
+        <defs>
+          <linearGradient id="hero-orbit" x1="32" y1="330" x2="609" y2="112" gradientUnits="userSpaceOnUse">
+            <stop stopColor="var(--accent-teal)" stopOpacity=".05" />
+            <stop offset=".64" stopColor="var(--accent-foreground)" />
+            <stop offset="1" stopColor="var(--accent-teal)" stopOpacity=".45" />
+          </linearGradient>
+        </defs>
+        <path d="M10 219 A310 95 0 0 1 630 219" transform="rotate(-24 320 219)" stroke="url(#hero-orbit)" strokeWidth="1.6" />
+      </svg>
+      <div className="developer-editor">
+        <div className="developer-editor-bar">
+          <span className="developer-window-dots"><span /><span /><span /></span>
+          <span className="developer-file"><FaReact size={16} /> portfolio.jsx</span>
+        </div>
+        <ol className="developer-code">
+          {sample.map(([code], index) => (
+            <li key={index}><span>{index + 1}</span><code>{code}</code></li>
+          ))}
+        </ol>
+      </div>
+      <svg className="developer-orbit developer-orbit-front" viewBox="0 0 640 420" fill="none">
+        <g transform="rotate(-24 320 219)">
+          <path d="M630 219 A310 95 0 0 1 10 219" stroke="url(#hero-orbit)" strokeWidth="1.6" />
+          <circle cx="445" cy="306" r="6" fill="var(--accent-foreground)" />
+        </g>
+      </svg>
+      {technologies.map(([name, Icon]) => (
+        <span key={name} className={`developer-tile developer-tile-${name}`}><Icon /></span>
+      ))}
+    </div>
+  );
+}
 
 export default function Hero() {
   return (
-    <section className="min-h-screen flex items-center justify-center px-6 py-20 bg-background relative overflow-hidden">
-      {/* Enhanced Animated Background */}
-      <AnimatedBackground />
-      <div className="max-w-3xl mx-auto text-center relative z-10">
-
-        {/* Location */}
-        <div className="mb-6 flex flex-wrap items-center justify-center gap-3">
-          {/* Location badge */}
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-primary bg-primary/10 rounded-full hover:bg-primary/20 transition-all duration-300 group cursor-default">
-            <Code2 className="w-4 h-4 group-hover:rotate-12 transition-transform duration-300" />
-            <span>Chandigarh, India</span>
-          </div>
-        </div>
-
-        {/* Main Heading */}
-        <h1 className="text-5xl md:text-7xl font-bold text-foreground mb-4 leading-tight">
-          Hi, I&apos;m{' '}
-          <span className="bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">
-            Ashish Kumar
-          </span>
-        </h1>
-
-        {/* Professional role */}
-        <div className="mb-6 h-10 flex items-center justify-center">
-          <p className="text-xl md:text-2xl text-muted-foreground font-medium">
-            <span className="text-primary font-bold">Full-Stack Developer</span>
+    <section aria-labelledby="hero-heading" className="creative-hero">
+      <div className="site-container creative-hero-grid">
+        <div className="min-w-0">
+          <p className="hero-greeting font-mono">Hi, I’m <span className="creative-accent">Ashish Kumar</span></p>
+          <h1 id="hero-heading" className="creative-title">
+            Full-Stack <span>Developer
+              <svg width="205" height="18" viewBox="0 0 205 18" fill="none" aria-hidden="true">
+                <path d="M2 12C56 5 144-1 202 5c-42 1-99 6-141 11 30-7 63-10 90-11" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+              </svg>
+            </span>
+          </h1>
+          <p className="hero-introduction text-body text-secondary-foreground">
+            I build web applications with React, Next.js, and Node.js, connecting interfaces to
+            APIs and databases such as MongoDB and PostgreSQL.
           </p>
-        </div>
-
-        {/* Description */}
-        <p className="text-lg text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed mt-4">
-          I build web applications with React, Next.js, and Node.js, connecting interfaces to
-          APIs and databases such as MongoDB and PostgreSQL.
-        </p>
-
-        {/* CTA Buttons */}
-        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-10">
-          <Link
-            href="#projects"
-            className="group px-8 py-3 bg-primary text-primary-foreground font-semibold rounded-lg hover:bg-primary/90 transition-all duration-300 hover:scale-105 active:scale-95 flex items-center gap-2 shadow-lg hover:shadow-xl"
-          >
-            View My Work
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
-          </Link>
-          <Link
-            href="#contact"
-            className="px-8 py-3 border border-border text-foreground font-semibold rounded-lg hover:bg-card transition-all duration-300 hover:border-primary/50 hover:scale-105 active:scale-95 shadow-lg hover:shadow-xl"
-          >
-            Get In Touch
-          </Link>
+          <div className="hero-actions">
+            <Link href="#projects" className="hero-primary">
+              <CodeXml size={18} aria-hidden="true" /> View My Work <ArrowRight size={17} aria-hidden="true" />
+            </Link>
+            <div className="site-resume">
           <a
             href="https://raw.githubusercontent.com/akrathor18/Resume/main/Ashish%20Kumar%20Resume.pdf"
             download="Ashish Resume.pdf"
@@ -64,34 +89,21 @@ export default function Hero() {
             <Download className="w-4 h-4 group-hover:translate-y-1 transition-transform duration-300" />
             Download Resume
           </a>
+            </div>
+          </div>
+          <div className="mt-5 flex flex-wrap items-center gap-3">
+            <a href="https://github.com/akrathor18" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="shell-icon-action border border-control-border"><Github size={20} aria-hidden="true" /></a>
+            <a href="https://www.linkedin.com/in/ashishkumartech" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="shell-icon-action border border-control-border"><Linkedin size={20} aria-hidden="true" /></a>
+            <Link href="#contact" aria-label="Contact" className="shell-icon-action border border-control-border"><Mail size={20} aria-hidden="true" /></Link>
+            <span className="text-caption text-muted-foreground">Chandigarh, India</span>
+          </div>
         </div>
-
-        {/* Social Links */}
-        <div className="flex items-center justify-center gap-4 mb-16">
-          <a
-            href="https://github.com/akrathor18"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 px-4 py-2 bg-card border border-border rounded-lg text-sm text-muted-foreground hover:text-foreground hover:border-primary/50 hover:bg-card/80 transition-all duration-300 hover:scale-105 group"
-          >
-            <Github className="w-4 h-4 group-hover:rotate-12 transition-transform duration-300" />
-            akrathor18
-          </a>
-          <a
-            href="https://www.linkedin.com/in/ashishkumartech"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 px-4 py-2 bg-card border border-border rounded-lg text-sm text-muted-foreground hover:text-foreground hover:border-primary/50 hover:bg-card/80 transition-all duration-300 hover:scale-105 group"
-          >
-            <Linkedin className="w-4 h-4 group-hover:rotate-12 transition-transform duration-300" />
-            ashishkumartech
-          </a>
-        </div>
-
-        {/* Scroll Indicator */}
-        <div className="flex justify-center">
-          <div className="animate-bounce cursor-pointer">
-            <ChevronDown className="w-6 h-6 text-muted-foreground hover:text-primary transition-colors duration-300" />
+        <div className="min-w-0">
+          <DeveloperIllustration />
+          <div className="developer-highlights">
+            <Link href="#projects"><CodeXml aria-hidden="true" /><span><strong>{projects.length}</strong> Projects</span></Link>
+            <span className="developer-focus">Frontend · APIs · Data</span>
+            <a href="https://github.com/akrathor18" target="_blank" rel="noopener noreferrer"><Github aria-hidden="true" /><span>On GitHub</span></a>
           </div>
         </div>
       </div>

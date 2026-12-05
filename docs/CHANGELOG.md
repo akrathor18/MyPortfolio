@@ -77,6 +77,33 @@ The starting working tree was clean at `4104ad3`. Baseline ESLint and the static
 - Rebuilt the footer around the existing identity, copyright, section and social destinations. The email action uses the same Gmail compose URL. The Back to top link remains in the footer on smaller screens and can float in the desktop gutter away from the footer.
 - Added the shared content container and icon action styles. Preserved all three complete resume anchors against the baseline. Their existing classes remain in place, with a minimum target height provided by the navigation wrapper.
 - Experience navigation remains pending Phase 4.5. Phase 4.3 onward requires owner approval.
+- The 4.3 entry baseline passed lint, a production build and Windows export validation. Browser screenshots from the preceding shell batch confirmed compact and expanded headers in both themes. The earlier synthetic keyboard run did not conclusively verify menu expansion. Recheck menu behavior during this phase.
+
+### Phase 4.3 hero and homepage order
+
+- Replaced the viewport-height hero and continuously animated technology background with a compact responsive bento introduction. Desktop spans 8+4 columns, tablet 4+2 and mobile stacks the introduction before the technical focus card. Cards use natural content height and existing semantic tokens.
+- Preserved the approved introduction, visible static role, location, project and contact actions, social links and all three resume anchors. The supporting card summarizes approved frontend, backend and database focus with the existing React, Next.js, Node.js, MongoDB and PostgreSQL knowledge.
+- Moved Projects directly after Hero. About, Skills and Contact retain their content and unique IDs. No experience placeholder or activity section was added.
+- Removed AnimatedBackground after confirming it had no other consumers. Removed the bouncing hero scroll cue.
+- ESLint, production build and Windows export validation passed. The validator confirmed the homepage, five project routes, custom 404, sitemap, robots and 51 referenced assets. Static HTML inspection confirmed the role and introduction render in the first document, the Projects section follows Hero, homepage IDs are unique, AnimatedBackground is absent from the export and all three resume anchors exactly match the entry baseline.
+- Browser screenshots and interaction checks were not captured for this batch. The prior 4.2 synthetic keyboard test did not conclusively verify the mobile menu. Manual accessibility and Linux exact-case checks remain outstanding.
+
+### Phase 4.3R creative hero
+
+- The owner rejected the boxed monochrome hero from Phase 4.3 because it resembled a dashboard and lacked a distinctive developer identity. The approved reference replaces that visual direction with an open hero, emerald and teal accents and a code editor illustration. Phase 4.3 remains recorded above.
+- Added the role-first introduction, static syntax-colored example of the homepage composition, five verified technology marks, SVG orbits and CSS lighting. The adjacent highlights use the project list length, a technical focus label and a GitHub profile link. The illustration is hidden from assistive technology and contains no controls.
+- Added a tinted light palette and a compact native System, Light and Dark selector. Kept the section destinations, protected resume markup and existing project browser. Updated the heading and divider at the Projects transition.
+- The browser checks cover seven viewport widths in both themes, keyboard navigation and focus restoration, the skip link and project offset, preference persistence, project filters and views, and all five gallery open and close paths. Browser captures await owner visual approval. Linux exact-case validation and manual assistive-technology review remain pending.
+- Lint, the production build, Windows export validation and `git diff --check` passed. The export validator confirmed five project routes, the custom 404, sitemap, robots and 51 referenced assets. All three complete resume anchors matched the baseline. Chrome reported no console errors or hydration warnings during the tested flows.
+- Compared the final desktop dark capture with the reference. The composition uses the same two-column hierarchy and five-logo orbit. Developer highlights use verified labels and a dynamic project count. The static illustration omits the decorative cursor and scroll cue. The existing project cards remain scheduled for Phase 4.4.
+
+### Phase 4.3R development stylesheet repair
+
+- Reproduced the owner's broken layout on the running development server. The HTML contained the new hero, but its CSS response still contained the earlier palette and omitted the hero, editor and theme-control rules. The prior static-export check missed this development-only failure.
+- Imported the creative stylesheet directly from the root layout alongside the global Tailwind entry. Added intrinsic dimensions and a responsive width cap to the decorative underline. The same server picked up the current stylesheet without a cache purge.
+- At 1440 × 900 the hero changed from block flow to a 537 px / 605 px grid, the heading from 16 px to 76 px, and the underline from 1200 × 105 px to 165 × 15 px. The editor moved from below the fold to y=190–512. [Development before](design/4.3r-repair/dev-before.png) · [Development after](design/4.3r-repair/dev-after.png)
+- Checked Chrome in development and against the rebuilt static export at 1440 × 900 in both themes and at 1366 × 768, 768 × 1024 and 375 × 812 in dark mode. All five views fit horizontally. Checked the keyboard menu, Escape focus restoration, theme persistence and reduced motion. Clean-profile tests reported no console or hydration errors. The existing session log traced its hydration differences to attributes injected by browser extensions.
+- Lint, production build and Windows export validation passed, including five project pages, the custom 404, sitemap, robots and 51 assets. All three complete resume anchors matched the Git baseline. The owner will review the [production captures](design/4.3r-repair/) before Phase 4.4.
 
 ### Remaining issues
 - Browser download behavior for the existing resume link remains unverified. The PDF and download controls were preserved.

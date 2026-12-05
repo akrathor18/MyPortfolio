@@ -103,9 +103,11 @@ export default function Navigation() {
     >
       <nav aria-label="Primary navigation" className="site-container">
         <div ref={row} className="flex min-h-14 flex-wrap items-center gap-x-2 gap-y-1 py-1.5 md:min-h-16 min-[1200px]:min-h-[72px] min-[1200px]:gap-x-6">
-          <Link href="/" aria-label="Ashish Kumar home" className="inline-flex min-h-11 items-center rounded-control px-1 text-lg font-bold tracking-tight">AK.</Link>
+          <Link href="/" aria-label="Ashish Kumar home" className="inline-flex min-h-11 items-center rounded-control px-1 text-2xl font-extrabold tracking-tight">AK<span className="creative-accent">.</span></Link>
           <div ref={desktop} className="hidden grow items-center justify-end gap-2 min-[1200px]:flex">
-            {sectionLinks(false)}
+            <div className="absolute left-1/2 flex -translate-x-1/2 items-center gap-3">
+              {sectionLinks(false)}
+            </div>
             <div className="site-resume ml-4">
           <a
             href="https://raw.githubusercontent.com/akrathor18/Resume/main/Ashish%20Kumar%20Resume.pdf"
@@ -125,7 +127,7 @@ export default function Navigation() {
             type="button"
             aria-expanded={open}
             aria-controls="mobile-navigation"
-            onClick={() => setOpen(!open)}
+            onClick={() => setOpen(previous => !previous)}
             className="site-menu-trigger inline-flex min-h-11 items-center gap-1.5 rounded-control border border-control-border px-2 text-label hover:bg-secondary-hover min-[1200px]:hidden"
           >
             {open ? <X size={16} aria-hidden="true" /> : <Menu size={16} aria-hidden="true" />}

@@ -1,5 +1,7 @@
 # Layout blueprint
 
+The [approved Phase 4.3R reference](design/hero-reference.png) supersedes the boxed hero and monochrome palette in the earlier wireframes. In the shared container, place the greeting, two-line role, approved copy, actions and social links on the left (45–50%) and the editor, orbit and technology marks on the right (50–55%). Stack in reading order at narrow widths and suppress orbital detail where it would crowd the editor. The Projects heading sits below a quiet divider. Existing project cards carry forward into Phase 4.4.
+
 These are proposed arrangements for the approved bento direction. Wireframes describe source order, relative widths and content, and carry no visual sign-off. The homepage follows the owner's proposed order. Projects follow the introduction so a recruiter can inspect evidence before reading background. Training sits ahead of skills to distinguish experience from a tool inventory. [Content reference](CONTENT.md) · [Geometry and type](DESIGN_SYSTEM.md)
 
 ## Homepage wireframes

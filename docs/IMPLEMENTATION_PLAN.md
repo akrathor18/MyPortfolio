@@ -1,5 +1,7 @@
 # Phase 4 implementation plan
 
+Phase 4.3R applies the [approved visual reference](design/hero-reference.png) in place of the rejected Phase 4.3 boxed hero. Sequence the work through accent tokens, the server-rendered hero and decorative editor, navigation refinements and the Projects transition. Keep the existing section order and controls from Phase 4.3. Capture both themes and compact navigation in a real browser. The owner reviews those captures before Phase 4.4.
+
 This is a proposed sequence for the approved feature set. Phase 4 requires explicit owner approval. Use the Phase 2 working tree as the content baseline. Keep each batch independently reviewable and retain the existing static export path. [Interaction requirements](UI_UX.md) · [Layout blueprint](UI_BLUEPRINT.md) · [Technical options](ARCHITECTURE.md)
 
 ## Source review and component disposition

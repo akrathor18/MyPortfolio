@@ -1,5 +1,7 @@
 # Implementation roadmap
 
+Phase 4.3R is authorized against the [owner-approved visual reference](design/hero-reference.png). The owner rejected the earlier boxed monochrome hero for feeling like a dashboard and lacking developer identity. Phase 4.3R uses an open creative hero, a dark neutral foundation with emerald and teal accents, a corresponding proposed light palette and selective bento layouts. Phase 4.4 awaits visual approval of implementation screenshots.
+
 Each subsequent phase requires approval before implementation. Deployment requires explicit approval.
 
 | Phase | Scope | Status | Acceptance |
@@ -8,7 +10,7 @@ Each subsequent phase requires approval before implementation. Deployment requir
 | 1 | Technical foundation | Completed | Clean Linux lint, build and exact-case export validation passed |
 | 2 | Content modernization | Completed | Updated profile, approved skills, source-verified project summaries and matching metadata |
 | 3 | UI/UX design planning | Completed (documentation) | Owner-approved design direction recorded, semantic tokens calculated, responsive wireframes and implementation plan prepared |
-| 4 | UI/UX implementation | 4.1 complete; 4.2 onward pending approval | Foundation passed lint, production build, static export and targeted browser checks. Validate subsequent batches separately. |
+| 4 | UI/UX implementation | 4.3R development styling repaired, awaiting owner visual approval | Review the [development and static-export screenshots](design/4.3r-repair/) against the [approved reference](design/hero-reference.png) before Phase 4.4. |
 | 5 | Technical case studies | Pending approval | Verify case-study decisions, challenges and outcomes. Trace and illustrate the architecture of StudyHub, ChatSpark and UrbanMart, with equivalent text and source evidence. |
 | 6 | Performance, accessibility and SEO | Pending approval | Measured checks and documented limitations |
 | 7 | Final testing and deployment | Pending approval | Regression and Hosting checks, then approved release |
@@ -28,7 +30,7 @@ Use the [design system](DESIGN_SYSTEM.md), [interaction specification](UI_UX.md)
 ## Open decisions
 
 - Confirm official training title, dates, publishable responsibilities, availability and project metrics.
-- Phase 4.1 covers monochrome tokens, Geist typography, spacing, reduced motion, first-paint theme selection and an isolated reusable selector. Phase 4.2 and later batches await explicit owner approval. Integrate the selector with navigation in 4.2.
+- Phase 4.1 established the theme and typography foundations. Phase 4.2 added the shared shell and selector integration. Phase 4.3R browser testing confirmed that Space opens the mobile disclosure, Tab reaches its section links and Escape closes it with focus returned to the trigger.
 - Approve a GitHub contribution data credential and visibility scope before connecting the official calendar. Confirm the refresh cadence and any future scheduled publication.
 - Keep the Gmail compose action unless the owner approves a provider-independent email action.
 - Approve any dependency upgrades or deployment infrastructure changes separately.

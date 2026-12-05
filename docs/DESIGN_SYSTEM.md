@@ -1,4 +1,20 @@
-# Monochrome bento design system
+# Creative developer design system
+
+Phase 4.3R supersedes the earlier monochrome visual direction. The owner rejected the boxed hero because it resembled a dashboard and lacked a distinctive developer identity. Follow the [approved reference](design/hero-reference.png) for the open hero, neutral navy surfaces, emerald and teal accents, orbital editor illustration and quiet sticky header. Use bento grids selectively where they improve browsing. Preserve the typography, geometry, accessibility and theme contracts below.
+
+| Role | Proposed light | Dark |
+|---|---|---|
+| Canvas / surface / elevated | #F6FAF8 / #FFFFFF / #E8F3EE | #080C10 / #0D141A / #141C24 |
+| Foreground / secondary / border | #14251F / #405A50 / #CEDFD7 | #F5F7FA / #A1AAB8 / #26343D |
+| Accent background / on accent | #00684E / #FFFFFF | #34E8A5 / #082018 |
+| Accent foreground / teal | #00684E / #087367 | #34E8A5 / #14B8A6 |
+| Accent hover / active | #005A43 / #004A38 | #64F2BC / #21CE91 |
+| Accent border / focus | #347D68 / #00684E | #3D9B80 / #34E8A5 |
+| Accent muted / glow | #DBF1E8 / translucent teal | #112A24 / translucent teal |
+
+Use dark text on bright emerald fills. Keep the reference’s high-contrast neutral project action. The monochrome palette and ratios below document the Phase 4.1 baseline. Validate updated token pairs and actual controls separately.
+
+For the revised palette, the lowest contrast across canvas, surface and elevated backgrounds is 5.43:1 light and 6.02:1 dark for muted text, 5.98:1 and 10.83:1 for accent text, and 4.32:1 and 5.08:1 for accent borders. Accent action labels reach at least 6.80:1 light and 8.37:1 dark across default, hover and active fills. Reserve the softer decorative borders for visual dividers.
 
 **Decision status.** The owner approved a monochrome, asymmetric bento portfolio, light and dark themes, and restrained motion. The values and component treatments below are Phase 3 recommendations for Phase 4 review. Existing Phase 2 copy is the content source. [Wireframes](UI_BLUEPRINT.md) · [Interaction specifications](UI_UX.md)
 

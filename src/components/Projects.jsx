@@ -24,16 +24,13 @@ export default function Projects() {
     }, [activeFilter]);
 
     return (
-        <section id="projects" tabIndex={-1} aria-labelledby="projects-heading" className="py-20 px-6 bg-background relative">
-            {/* Section Separator Top */}
-            <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
-
-            <div className="max-w-6xl mx-auto">
+        <section id="projects" tabIndex={-1} aria-labelledby="projects-heading" className="relative border-t border-border bg-background py-[var(--section-gap)]">
+            <div className="site-container">
                 {/* Section Header */}
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
                     <div>
                         <h2 id="projects-heading" className="text-4xl md:text-5xl font-bold text-foreground mb-3">
-                            My Projects
+                            Featured <span className="creative-accent">Projects</span>
                         </h2>
                         <p className="text-lg text-muted-foreground">
                             A collection of projects I&apos;ve built and learned from
