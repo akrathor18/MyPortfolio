@@ -114,9 +114,9 @@ export default function ProjectDetail({ params }) {
 
 
     return (
-        <main className="bg-background text-foreground min-h-screen">
+        <main id="main-content" tabIndex={-1} className="bg-background text-foreground min-h-screen">
             {/* Navigation Back */}
-            <div className="sticky top-0 z-40 bg-background/80 backdrop-blur-sm border-b border-border">
+            <div className="border-b border-border bg-background">
                 <div className="max-w-4xl mx-auto px-6 py-4">
                     <Link
                         href="/#projects"

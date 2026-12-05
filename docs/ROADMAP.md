@@ -8,7 +8,7 @@ Each subsequent phase requires approval before implementation. Deployment requir
 | 1 | Technical foundation | Completed | Clean Linux lint, build and exact-case export validation passed |
 | 2 | Content modernization | Completed | Updated profile, approved skills, source-verified project summaries and matching metadata |
 | 3 | UI/UX design planning | Completed (documentation) | Owner-approved design direction recorded, semantic tokens calculated, responsive wireframes and implementation plan prepared |
-| 4 | UI/UX implementation | Awaiting explicit owner approval | Implement the approved scope in reviewable batches. Verify both themes, project views, navigation, gallery, accessibility and static export against the Phase 3 plan. |
+| 4 | UI/UX implementation | 4.1 complete; 4.2 onward pending approval | Foundation passed lint, production build, static export and targeted browser checks. Validate subsequent batches separately. |
 | 5 | Technical case studies | Pending approval | Verify case-study decisions, challenges and outcomes. Trace and illustrate the architecture of StudyHub, ChatSpark and UrbanMart, with equivalent text and source evidence. |
 | 6 | Performance, accessibility and SEO | Pending approval | Measured checks and documented limitations |
 | 7 | Final testing and deployment | Pending approval | Regression and Hosting checks, then approved release |
@@ -28,7 +28,7 @@ Use the [design system](DESIGN_SYSTEM.md), [interaction specification](UI_UX.md)
 ## Open decisions
 
 - Confirm official training title, dates, publishable responsibilities, availability and project metrics.
-- Authorize Phase 4 before implementing the redesign. Review proposed tokens, layouts and interaction details at that gate.
+- Phase 4.1 covers monochrome tokens, Geist typography, spacing, reduced motion, first-paint theme selection and an isolated reusable selector. Phase 4.2 and later batches await explicit owner approval. Integrate the selector with navigation in 4.2.
 - Approve a GitHub contribution data credential and visibility scope before connecting the official calendar. Confirm the refresh cadence and any future scheduled publication.
 - Keep the Gmail compose action unless the owner approves a provider-independent email action.
 - Approve any dependency upgrades or deployment infrastructure changes separately.

@@ -22,14 +22,14 @@ const traits = [
 
 export default function About() {
   return (
-    <section id="about" className="py-20 px-6 bg-background relative">
+    <section id="about" tabIndex={-1} aria-labelledby="about-heading" className="py-20 px-6 bg-background relative">
       {/* Section Separator Top */}
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
 
       <div className="max-w-4xl mx-auto">
         {/* Section Header */}
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">About Me</h2>
+          <h2 id="about-heading" className="text-4xl md:text-5xl font-bold text-foreground mb-4">About Me</h2>
           <p className="text-lg text-muted-foreground">
             Full-stack web development
           </p>

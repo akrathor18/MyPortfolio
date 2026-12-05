@@ -162,7 +162,7 @@ export default function Skills() {
       <div className="max-w-6xl mx-auto">
         {/* Section Header */}
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">My Skills</h2>
+          <h2 id="skills-heading" className="text-4xl md:text-5xl font-bold text-foreground mb-4">My Skills</h2>
           <p className="text-lg text-muted-foreground">Technologies and tools I work with</p>
         </div>
 

@@ -32,14 +32,14 @@ export default function Contact() {
   ];
 
   return (
-    <section id="contact" className="py-20 px-6 bg-background relative">
+    <section id="contact" tabIndex={-1} aria-labelledby="contact-heading" className="py-20 px-6 bg-background relative">
       {/* Section Separator Top */}
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent"></div>
       
       <div className="max-w-4xl mx-auto">
         {/* Section Header */}
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
+          <h2 id="contact-heading" className="text-4xl md:text-5xl font-bold text-foreground mb-4">
             Get In Touch
           </h2>
           <p className="text-lg text-muted-foreground">

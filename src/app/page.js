@@ -49,10 +49,10 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <main className="bg-background text-foreground">
+      <main id="main-content" tabIndex={-1} className="bg-background text-foreground">
         <Hero />
         <About />
-        <section id="skills">
+        <section id="skills" tabIndex={-1} aria-labelledby="skills-heading">
           <Skills />
         </section>
         {/* <section id="journey">

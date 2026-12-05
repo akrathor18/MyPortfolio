@@ -2,6 +2,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navigation from "../components/Navigation";
 import Footer from "../components/Footer";
+import { themeInitializer } from "../lib/theme";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -77,10 +78,15 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitializer }} />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <a href="#main-content" className="site-skip-link">Skip to content</a>
+        <div id="top" tabIndex={-1} aria-label="Top of page" className="absolute top-0" />
         <Navigation />
         {children}
         <Footer />

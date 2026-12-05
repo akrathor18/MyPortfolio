@@ -24,7 +24,7 @@ export default function Projects() {
     }, [activeFilter]);
 
     return (
-        <section id="projects" className="py-20 px-6 bg-background relative">
+        <section id="projects" tabIndex={-1} aria-labelledby="projects-heading" className="py-20 px-6 bg-background relative">
             {/* Section Separator Top */}
             <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
 
@@ -32,7 +32,7 @@ export default function Projects() {
                 {/* Section Header */}
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
                     <div>
-                        <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-3">
+                        <h2 id="projects-heading" className="text-4xl md:text-5xl font-bold text-foreground mb-3">
                             My Projects
                         </h2>
                         <p className="text-lg text-muted-foreground">

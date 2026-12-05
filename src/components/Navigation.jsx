@@ -1,73 +1,112 @@
 'use client';
 
+import { useEffect, useRef, useState } from 'react';
+import { Download, Menu, X } from 'lucide-react';
+import { usePathname } from 'next/navigation';
 import Link from 'next/link';
-import { useState, useEffect } from 'react';
-import { Menu, X, Download } from 'lucide-react';
+import ThemeSelect from './ThemeSelect';
+
+const sections = [
+  ['projects', 'Projects'],
+  ['skills', 'Skills'],
+  ['about', 'About'],
+  ['contact', 'Contact'],
+];
 
 export default function Navigation() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('');
+  const pathname = usePathname();
+  const row = useRef(null);
+  const trigger = useRef(null);
+  const panel = useRef(null);
+  const desktop = useRef(null);
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState('');
 
   useEffect(() => {
-    const handleScroll = () => {
-      const sections = ['about', 'skills', 'journey', 'projects', 'contact'];
-      const current = sections.find(section => {
-        const element = document.getElementById(section);
-        if (element) {
-          const rect = element.getBoundingClientRect();
-          return rect.top <= 150 && rect.bottom >= 150;
-        }
-        return false;
+    const root = document.documentElement;
+    const targets = pathname === '/'
+      ? sections.map(([id]) => document.getElementById(id)).filter(Boolean)
+      : [];
+    let frame = 0;
+    let headerHeight = 0;
+    const update = () => {
+      const edge = headerHeight + 16;
+      const current = targets.find(target => {
+        const bounds = target.getBoundingClientRect();
+        return bounds.top <= edge && bounds.bottom > edge;
       });
-      setActiveSection(current || '');
+      setActive(current?.id ?? '');
     };
+    const schedule = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
+    };
+    const measure = () => {
+      headerHeight = row.current.offsetHeight + 1;
+      root.style.setProperty('--site-header-height', `${headerHeight}px`);
+      schedule();
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(row.current);
+    measure();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('hashchange', schedule);
+    const wide = window.matchMedia('(min-width: 1200px)');
+    const resizeMenu = () => {
+      const focused = document.activeElement;
+      if (wide.matches && (focused === trigger.current || panel.current.contains(focused))) {
+        const equivalent = Array.from(desktop.current.querySelectorAll('a'))
+          .find(link => link.href === focused.href);
+        (equivalent ?? desktop.current.querySelector('a')).focus();
+      }
+      if (!wide.matches && desktop.current.contains(focused)) trigger.current.focus();
+      setOpen(false);
+    };
+    wide.addEventListener('change', resizeMenu);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty('--site-header-height');
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('hashchange', schedule);
+      wide.removeEventListener('change', resizeMenu);
+    };
+  }, [pathname]);
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  function closeWithEscape(event) {
+    if (open && event.key === 'Escape') {
+      event.preventDefault();
+      setOpen(false);
+      trigger.current.focus();
+    }
+  }
 
-  const navLinks = [
-    { label: 'About', href: '/#about' },
-    { label: 'Skills', href: '/#skills' },
-    { label: 'Projects', href: '/#projects' },
-    { label: 'Contact', href: '/#contact' },
-  ];
+  const sectionLinks = mobile => sections.map(([id, label]) => (
+    <a
+      key={id}
+      href={`/#${id}`}
+      aria-current={pathname === '/' && active === id ? 'location' : undefined}
+      onClick={mobile ? () => setOpen(false) : undefined}
+      className="site-section-link inline-flex min-h-11 items-center rounded-control px-2.5 text-label text-secondary-foreground hover:bg-secondary-hover hover:text-foreground"
+    >
+      {label}
+    </a>
+  ));
 
   return (
-    <nav className="sticky top-0 z-50 bg-background/80 backdrop-blur-sm border-b border-border hover:border-primary/30 transition-colors duration-300">
-      <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-        {/* Logo */}
-        <Link
-          href="/"
-          className="text-xl font-bold text-foreground hover:text-primary hover:scale-110 transition-all duration-300"
-        >
-          {'< Ashish />'}
-        </Link>
-
-        {/* Desktop Navigation */}
-        <div className="hidden md:flex gap-8 items-center">
-          {navLinks.map((link, i) => {
-            const sectionId = link.href.replace('/#', '');
-            const isActive = activeSection === sectionId;
-            return (
-              <Link
-                key={i}
-                href={link.href}
-                className={`text-sm font-medium relative group transition-colors duration-300 ${
-                  isActive
-                    ? 'text-primary'
-                    : 'text-muted-foreground hover:text-primary'
-                }`}
-              >
-                {link.label}
-                <span
-                  className={`absolute bottom-0 left-0 h-0.5 bg-primary transition-all duration-300 ${
-                    isActive ? 'w-full' : 'w-0 group-hover:w-full'
-                  }`}
-                ></span>
-              </Link>
-            );
-          })}
+    <header
+      className="site-header sticky top-0 z-50 border-b border-border bg-background"
+      onKeyDown={closeWithEscape}
+      onBlur={event => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
+    >
+      <nav aria-label="Primary navigation" className="site-container">
+        <div ref={row} className="flex min-h-14 flex-wrap items-center gap-x-2 gap-y-1 py-1.5 md:min-h-16 min-[1200px]:min-h-[72px] min-[1200px]:gap-x-6">
+          <Link href="/" aria-label="Ashish Kumar home" className="inline-flex min-h-11 items-center rounded-control px-1 text-lg font-bold tracking-tight">AK.</Link>
+          <div ref={desktop} className="hidden grow items-center justify-end gap-2 min-[1200px]:flex">
+            {sectionLinks(false)}
+            <div className="site-resume ml-4">
           <a
             href="https://raw.githubusercontent.com/akrathor18/Resume/main/Ashish%20Kumar%20Resume.pdf"
             download="Ashish Resume.pdf"
@@ -76,36 +115,31 @@ export default function Navigation() {
             <Download className="w-4 h-4 group-hover:translate-y-1 transition-transform duration-300" />
             Resume
           </a>
+            </div>
+          </div>
+          <div className="ml-auto min-[1200px]:ml-0">
+            <ThemeSelect />
+          </div>
+          <button
+            ref={trigger}
+            type="button"
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+            onClick={() => setOpen(!open)}
+            className="site-menu-trigger inline-flex min-h-11 items-center gap-1.5 rounded-control border border-control-border px-2 text-label hover:bg-secondary-hover min-[1200px]:hidden"
+          >
+            {open ? <X size={16} aria-hidden="true" /> : <Menu size={16} aria-hidden="true" />}
+            Menu
+          </button>
         </div>
-
-        {/* Mobile Menu Button */}
-        <button
-          className="md:hidden text-foreground hover:text-primary transition-all duration-300 hover:rotate-90 hover:scale-110"
-          onClick={() => setIsOpen(!isOpen)}
-          aria-label="Toggle menu"
+        <div
+          ref={panel}
+          id="mobile-navigation"
+          className={`site-mobile-panel ${open ? 'block' : 'hidden'} overflow-y-auto border-t border-border py-2 min-[1200px]:hidden`}
         >
-          {isOpen ? (
-            <X className="w-6 h-6" />
-          ) : (
-            <Menu className="w-6 h-6" />
-          )}
-        </button>
-      </div>
-
-      {/* Mobile Navigation */}
-      {isOpen && (
-        <div className="md:hidden bg-card border-t border-border animate-in slide-in-from-top-2 duration-300">
-          <div className="px-6 py-4 space-y-4">
-            {navLinks.map((link, i) => (
-              <Link
-                key={i}
-                href={link.href}
-                className="block text-sm font-medium text-muted-foreground hover:text-primary hover:translate-x-2 transition-all duration-300"
-                onClick={() => setIsOpen(false)}
-              >
-                {link.label}
-              </Link>
-            ))}
+          <div className="grid gap-1">
+            {sectionLinks(true)}
+            <div className="site-resume px-2 pb-2">
             <a
               href="https://raw.githubusercontent.com/akrathor18/Resume/main/Ashish%20Kumar%20Resume.pdf"
               download="Ashish Resume.pdf"
@@ -114,9 +148,17 @@ export default function Navigation() {
               <Download className="w-4 h-4 group-hover:translate-y-1 transition-transform duration-300" />
               Download Resume
             </a>
+            </div>
           </div>
         </div>
-      )}
-    </nav>
+        <noscript>
+          <style>{`@media (width < 1200px) {
+            .site-header { position: relative; }
+            .site-menu-trigger { display: none; }
+            .site-mobile-panel { display: block; }
+          }`}</style>
+        </noscript>
+      </nav>
+    </header>
   );
 }

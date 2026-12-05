@@ -243,8 +243,17 @@ export default function AnimatedBackground() {
             raf.current = requestAnimationFrame(animate);
         };
 
-        raf.current = requestAnimationFrame(animate);
-        return () => cancelAnimationFrame(raf.current);
+        const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const syncMotion = () => {
+            cancelAnimationFrame(raf.current);
+            if (!motionPreference.matches) raf.current = requestAnimationFrame(animate);
+        };
+        syncMotion();
+        motionPreference.addEventListener('change', syncMotion);
+        return () => {
+            cancelAnimationFrame(raf.current);
+            motionPreference.removeEventListener('change', syncMotion);
+        };
     }, []);
 
     return (
