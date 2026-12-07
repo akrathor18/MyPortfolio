@@ -1,5 +1,3 @@
-'use client';
-
 import { Lightbulb, Brain, MapPin, GraduationCap, Rocket } from 'lucide-react';
 
 const traits = [
@@ -22,14 +20,14 @@ const traits = [
 
 export default function About() {
   return (
-    <section id="about" tabIndex={-1} aria-labelledby="about-heading" className="py-20 px-6 bg-background relative">
+    <section id="about" tabIndex={-1} aria-labelledby="about-heading" className="profile-section relative">
       {/* Section Separator Top */}
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
 
-      <div className="max-w-4xl mx-auto">
+      <div className="site-container">
         {/* Section Header */}
-        <div className="text-center mb-16">
-          <h2 id="about-heading" className="text-4xl md:text-5xl font-bold text-foreground mb-4">About Me</h2>
+        <div className="mb-8">
+          <h2 id="about-heading" className="profile-heading">About and <span>Education</span></h2>
           <p className="text-lg text-muted-foreground">
             Full-stack web development
           </p>
@@ -38,8 +36,8 @@ export default function About() {
         {/* About Content */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
           {/* Left — Personal story */}
-          <div>
-            <h3 className="text-2xl font-bold text-foreground mb-5">Education and Training</h3>
+          <div className="self-start rounded-xl border border-border bg-card p-6">
+            <h3 className="text-2xl font-bold text-foreground mb-5">Education</h3>
 
             {/* Identity pills */}
             <div className="flex flex-wrap gap-2 mb-5">
@@ -58,7 +56,6 @@ export default function About() {
               College of Engineering and Technology (Diploma Wing), with 81.9% overall.
             </p>
             <p className="text-muted-foreground leading-relaxed">
-              I completed approximately six months of industrial training at IndyBytes in Mohali.
               My focus is full-stack web development, from building interfaces to designing APIs
               and working with databases.
             </p>
@@ -69,12 +66,12 @@ export default function About() {
             {traits.map(({ icon: Icon, title, description }) => (
               <div
                 key={title}
-                className="bg-card border border-border rounded-lg p-5 hover:border-primary/50 hover:bg-card/80 transition-all duration-300 group hover:shadow-lg hover:scale-105 transform"
+                className="bg-card border border-border rounded-lg p-5 hover:border-primary/50 hover:bg-card/80 transition-all duration-300 group"
               >
-                <h4 className="text-base font-semibold text-primary mb-1.5 flex items-center gap-2">
-                  <Icon className="w-4 h-4 group-hover:rotate-12 transition-transform duration-300" />
+                <h3 className="text-base font-semibold text-primary mb-1.5 flex items-center gap-2">
+                  <Icon className="w-4 h-4  transition-transform duration-300" />
                   {title}
-                </h4>
+                </h3>
                 <p className="text-muted-foreground text-sm group-hover:text-foreground transition-colors duration-300 leading-relaxed">
                   {description}
                 </p>

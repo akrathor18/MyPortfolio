@@ -1,5 +1,9 @@
 # Portfolio interaction specification
 
+**Phase 4.5 owner decision.** Place industrial training between Projects and Skills. Preserve the original four skills categories, two equal desktop columns, icon-and-label lists and two Core badges. Use a left-aligned heading and accessible technology descriptions. Follow with About and a compact education record.
+
+**Approved Phase 4.4 showcase.** The owner selected equal-width project cards with real application previews, retained feature lists and shared filter state across grid and chronological views. Two columns begin at 960 px. Narrower layouts stack in source order. This decision supersedes the asymmetric project spans, editorial layout and interactive explorer proposals. Use the approved hero's emerald accents, browser-frame details and restrained lighting.
+
 Phase 4.3R adopts the [owner-approved visual reference](design/hero-reference.png). Use open typography beside a static editor illustration, emerald accents and a compact native theme control. Keep the editor and orbital icons out of keyboard and screen-reader navigation. The Projects section follows the introduction. The card treatments below apply selectively, as the earlier boxed hero was rejected for looking like a dashboard.
 
 The owner approved an asymmetric monochrome bento layout, both themes, restrained motion, a dedicated experience section, homepage screenshots, case studies with architecture diagrams, GitHub activity, project filters, grid and timeline views, sticky navigation and back-to-top. Education belongs in a compact card. The page order, control behavior and measurements below are recommendations for implementation approval. [Wireframes by viewport](UI_BLUEPRINT.md) · [Current component evidence and delivery plan](IMPLEMENTATION_PLAN.md)

@@ -8,6 +8,7 @@ import ThemeSelect from './ThemeSelect';
 
 const sections = [
   ['projects', 'Projects'],
+  ['experience', 'Experience'],
   ['skills', 'Skills'],
   ['about', 'About'],
   ['contact', 'Contact'],

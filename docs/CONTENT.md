@@ -9,17 +9,17 @@ The profile and skill list below were supplied by the owner for Phase 2. Feature
 - Location: Chandigarh, India
 - Focus: Building web applications with React, Next.js and Node.js, connecting interfaces to APIs and databases such as MongoDB and PostgreSQL.
 - Education: Diploma in Computer Science Engineering, Chandigarh College of Engineering and Technology (Diploma Wing), completed in 2026 with 81.9% overall.
-- Industrial training: Approximately six months at IndyBytes, Mohali.
+- Industrial training: Approximately six months of industrial training in web development at IndyBytes, Mohali, Punjab, in 2026.
 
 ### Experience copy
 
 "I completed approximately six months of industrial training at IndyBytes in Mohali. My focus is full-stack web development, from building interfaces to designing APIs and working with databases."
 
-The existing Journey component is a personal learning timeline and is inactive. It could support a factual experience timeline after the owner approves placement and entries. Phase 2 uses the existing About section.
+The existing Journey component is a personal learning timeline and is inactive. Phase 4.5 presents the verified training in a dedicated Experience section.
 
 ### Owner confirmation needed
 
-- Confirm the official training title, dates, and responsibilities that may be published. The training summary omits these details.
+- Confirm the official training title, exact dates, and responsibilities that may be published. The training summary omits these details.
 - Confirm current availability before adding an availability claim. Review the already-public contact address before changing it.
 - Confirm any project usage, duration, and performance metrics before adding them to the featured summaries. The reported StudyHub active-user count and UrbanMart development-hours estimate are withheld.
 

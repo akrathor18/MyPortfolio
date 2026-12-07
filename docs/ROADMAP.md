@@ -1,6 +1,10 @@
 # Implementation roadmap
 
-Phase 4.3R is authorized against the [owner-approved visual reference](design/hero-reference.png). The owner rejected the earlier boxed monochrome hero for feeling like a dashboard and lacking developer identity. Phase 4.3R uses an open creative hero, a dark neutral foundation with emerald and teal accents, a corresponding proposed light palette and selective bento layouts. Phase 4.4 awaits visual approval of implementation screenshots.
+**Phase 4.5 owner decision.** Place industrial training between Projects and Skills. Preserve the original four skills categories, two equal desktop columns, icon-and-label lists and two Core badges. Use a left-aligned heading and accessible technology descriptions. Follow with About and a compact education record.
+
+**Approved Phase 4.4 showcase.** The owner selected equal-width project cards with real application previews, retained feature lists and shared filter state across grid and chronological views. Two columns begin at 960 px. Narrower layouts stack in source order. This decision supersedes the asymmetric project spans, editorial layout and interactive explorer proposals. Use the approved hero's emerald accents, browser-frame details and restrained lighting.
+
+Phase 4.3R is authorized against the [owner-approved visual reference](design/hero-reference.png). The owner rejected the earlier boxed monochrome hero for feeling like a dashboard and lacking developer identity. Phase 4.3R uses an open creative hero, a dark neutral foundation with emerald and teal accents, a corresponding proposed light palette and selective bento layouts. The owner approved the repaired hero and authorized Phase 4.4.
 
 Each subsequent phase requires approval before implementation. Deployment requires explicit approval.
 
@@ -10,7 +14,7 @@ Each subsequent phase requires approval before implementation. Deployment requir
 | 1 | Technical foundation | Completed | Clean Linux lint, build and exact-case export validation passed |
 | 2 | Content modernization | Completed | Updated profile, approved skills, source-verified project summaries and matching metadata |
 | 3 | UI/UX design planning | Completed (documentation) | Owner-approved design direction recorded, semantic tokens calculated, responsive wireframes and implementation plan prepared |
-| 4 | UI/UX implementation | 4.3R development styling repaired, awaiting owner visual approval | Review the [development and static-export screenshots](design/4.3r-repair/) against the [approved reference](design/hero-reference.png) before Phase 4.4. |
+| 4 | UI/UX implementation | Hero and showcase visually approved. Phase 4.5 implemented, awaiting visual review. | Review the [experience, skills and education captures](design/4.5-review/) before Phase 4.6. |
 | 5 | Technical case studies | Pending approval | Verify case-study decisions, challenges and outcomes. Trace and illustrate the architecture of StudyHub, ChatSpark and UrbanMart, with equivalent text and source evidence. |
 | 6 | Performance, accessibility and SEO | Pending approval | Measured checks and documented limitations |
 | 7 | Final testing and deployment | Pending approval | Regression and Hosting checks, then approved release |

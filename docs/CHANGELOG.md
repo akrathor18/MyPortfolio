@@ -4,6 +4,20 @@ Record significant changes under Added, Changed, Fixed, Removed or Security. Inc
 
 ## Unreleased
 
+### Phase 4.5 experience, skills and education
+
+- Added a static experience section after Projects and linked it from desktop and mobile navigation. The owner confirmed industrial training in web development at IndyBytes in Mohali, Punjab during 2026 for approximately six months. Exact dates, an official title and responsibilities remain unconfirmed.
+- Preserved the four skills groups, two equal desktop columns, icon-and-label lists, core badges and all 25 descriptions. Native disclosures expose descriptions to keyboard and touch users. About retains the diploma, institution, year, percentage and professional background. Training now has one dedicated home.
+- Baseline and final Windows lint, production build and static export validation passed. The export includes all five project pages, the custom 404, sitemap, robots and 56 assets. All three resume anchors matched the entry snapshot.
+- Chrome checks on the export covered compact and expanded navigation, Space activation, Escape focus restoration, the Experience fragment, theme persistence and a keyboard-operated skill disclosure. Reviewed desktop dark and mobile light [section captures](design/4.5-review/). Manual assistive-technology testing remains outstanding.
+
+### Phase 4.4 project showcase
+
+- Added shared screenshot frames, technology controls and project actions to the original equal-width grid and year-grouped timeline. The grid retains the five records in source order and displays their original descriptions, dates, roles and first three key features. Timeline cards retain duration. Express and Express.js share one filter across both views.
+- Generated five 900 px WebP previews with the installed Sharp encoder. The 139,094 bytes of previews replace 2,508,575 bytes of source PNGs for homepage delivery. Original gallery images remain independently accessible. Pointer lighting and screenshot zoom use the existing theme tokens and respect reduced motion.
+- Baseline and final Windows lint, production build and static export validation passed. Referenced asset count increased from 51 to 56. Clean-profile Chrome checked both views in both themes at 320, 375, 768, 1024, 1200, 1366, 1440 and 1920 px in development and on the export. Tested filter persistence across views, mobile menu keyboard activation, theme persistence and all five galleries.
+- Review the [original and updated project sections](design/4.4-review/). Owner visual acceptance is pending. The Docker Desktop Linux engine was unavailable for a new exact-case build.
+
 ### Added
 - Proposed agent instructions, project context, design system, UI/UX guidelines, architecture standards, content reference and implementation roadmap.
 

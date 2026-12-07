@@ -1,5 +1,9 @@
 # Creative developer design system
 
+**Phase 4.5 owner decision.** Place industrial training between Projects and Skills. Preserve the original four skills categories, two equal desktop columns, icon-and-label lists and two Core badges. Use a left-aligned heading and accessible technology descriptions. Follow with About and a compact education record.
+
+**Approved Phase 4.4 showcase.** The owner selected equal-width project cards with real application previews, retained feature lists and shared filter state across grid and chronological views. Two columns begin at 960 px. Narrower layouts stack in source order. This decision supersedes the asymmetric project spans, editorial layout and interactive explorer proposals. Use the approved hero's emerald accents, browser-frame details and restrained lighting.
+
 Phase 4.3R supersedes the earlier monochrome visual direction. The owner rejected the boxed hero because it resembled a dashboard and lacked a distinctive developer identity. Follow the [approved reference](design/hero-reference.png) for the open hero, neutral navy surfaces, emerald and teal accents, orbital editor illustration and quiet sticky header. Use bento grids selectively where they improve browsing. Preserve the typography, geometry, accessibility and theme contracts below.
 
 | Role | Proposed light | Dark |

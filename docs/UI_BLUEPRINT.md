@@ -1,5 +1,9 @@
 # Layout blueprint
 
+**Phase 4.5 owner decision.** Place industrial training between Projects and Skills. Preserve the original four skills categories, two equal desktop columns, icon-and-label lists and two Core badges. Use a left-aligned heading and accessible technology descriptions. Follow with About and a compact education record.
+
+**Approved Phase 4.4 showcase.** The owner selected equal-width project cards with real application previews, retained feature lists and shared filter state across grid and chronological views. Two columns begin at 960 px. Narrower layouts stack in source order. This decision supersedes the asymmetric project spans, editorial layout and interactive explorer proposals. Use the approved hero's emerald accents, browser-frame details and restrained lighting.
+
 The [approved Phase 4.3R reference](design/hero-reference.png) supersedes the boxed hero and monochrome palette in the earlier wireframes. In the shared container, place the greeting, two-line role, approved copy, actions and social links on the left (45–50%) and the editor, orbit and technology marks on the right (50–55%). Stack in reading order at narrow widths and suppress orbital detail where it would crowd the editor. The Projects heading sits below a quiet divider. Existing project cards carry forward into Phase 4.4.
 
 These are proposed arrangements for the approved bento direction. Wireframes describe source order, relative widths and content, and carry no visual sign-off. The homepage follows the owner's proposed order. Projects follow the introduction so a recruiter can inspect evidence before reading background. Training sits ahead of skills to distinguish experience from a tool inventory. [Content reference](CONTENT.md) · [Geometry and type](DESIGN_SYSTEM.md)
@@ -14,8 +18,9 @@ Read rows left to right, then down. Each bracketed number is a column span. Rows
 Wordmark          Section links                 Theme    Resume
 [8 Name · role · introduction · actions · socials] [4 Core stack]
 [12 Projects · view selector · technology filters              ]
-[8 StudyHub · large dashboard preview] [4 ChatSpark · chat view]
-[6 UrbanMart · storefront] [3 InventLab] [3 ShopHub            ]
+[6 StudyHub] [6 ChatSpark]
+[6 UrbanMart] [6 InventLab]
+[6 ShopHub]
 [12 Experience · IndyBytes, Mohali · industrial training       ]
 [7 Frontend skills                   ] [5 Backend skills       ]
 [5 Databases and data management] [7 Tools and platforms       ]
@@ -31,9 +36,7 @@ Footer · compact links                                     Top ↑
 Wordmark                         Theme     Menu (resume inside)
 [4 Introduction and actions                ] [2 Core stack     ]
 [6 Projects · view selector and wrapping filters               ]
-[6 StudyHub                                                    ]
-[3 ChatSpark                      ] [3 UrbanMart               ]
-[3 InventLab                      ] [3 ShopHub                 ]
+[StudyHub] then [ChatSpark], [UrbanMart], [InventLab], [ShopHub]
 [6 Experience                                                  ]
 [3 Frontend                       ] [3 Backend                 ]
 [3 Data                           ] [3 Tools                   ]
@@ -68,11 +71,11 @@ All widths are CSS pixels before zoom. The smaller layout applies whenever conte
 |---|---|---|---|---|---|
 | Navigation | Brand, compact labeled theme selector, menu. Panel in flow | Same | Compact bar, resume inside disclosure | Compact through 1199 | Inline Projects, Experience, Skills, About, Contact, theme and desktop resume |
 | Hero | One column, stack CTA links, role wraps | One column, actions wrap | 4+2, stack names wrap | 8+4 | 8+4 inside 1200px cap |
-| Grid projects | All five stacked, actions may occupy separate lines | Same, allow action pairs | 6 / 3+3 / 3+3 | 8+4 / 6+3+3, compact actions wrap | Same spans with wider previews |
+| Grid projects | One column | One column | One column | Two equal columns | Two equal columns |
 | Filters and view | Selector above wrapping chips | Same | Selector beside heading if it fits | Same | Same |
 | Timeline alternative | Single rail, year then article, reduced indent | Same | Single rail, year alongside group | Year occupies 2 columns, entries 10 | Same |
 | Experience | Company, context, location and duration stacked | Same | Heading/metadata 2, body 4 if space | 4+8 within full-width entry | Same |
-| Skills | Each group full width, labels wrap | Same | Four groups in two rows of 3+3 | 7+5 / 5+7 | Same |
+| Skills | Each group full width, labels wrap | Same | Four groups in two rows of 3+3 | Two equal columns | Same |
 | Activity | Show recent 12 weeks and date range, full accessible list by month | Same | Full year if it fits, otherwise recent weeks | Full year | Full year |
 | About and education | Narrative then education card | Same | 3+3 | 7+5 | Same |
 | Contact and footer | One column, email wraps anywhere, top link in flow | Same | Contact full width, links wrap | 8+4, top control in reserved edge space if available | Same |

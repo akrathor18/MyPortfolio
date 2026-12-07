@@ -1,4 +1,5 @@
 import Hero from '../components/Hero';
+import Experience from '../components/Experience';
 import About from '../components/About';
 import Skills from '../components/Skills';
 import Projects from '../components/Projects';
@@ -52,6 +53,7 @@ export default function Home() {
       <main id="main-content" tabIndex={-1} className="bg-background text-foreground">
         <Hero />
         <Projects />
+        <Experience />
         <section id="skills" tabIndex={-1} aria-labelledby="skills-heading">
           <Skills />
         </section>
