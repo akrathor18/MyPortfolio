@@ -4,6 +4,13 @@ Record significant changes under Added, Changed, Fixed, Removed or Security. Inc
 
 ## Unreleased
 
+### Phase 4.6 GitHub activity
+
+- Retrieved and validated the owner-authorized contribution calendar using GITHUB_ACTIVITY_TOKEN. Public and anonymized private/internal aggregate counts are authorized. The exported snapshot contains dates, counts, GitHub intensity levels, range, total and retrieval time only.
+- Added custom desktop heatmap, twelve-week mobile view, accessible date-list disclosure, statistics, profile link and unavailable/stale states. Displayed timestamps use India Standard Time.
+- Added isolated validation/statistics tests and the manual refresh command. Production builds consume an existing valid snapshot or emit the unavailable state without network access.
+- Review screenshots are saved in design/4.6-review/. Lint, build, export and visual checks recorded after completion.
+
 ### Phase 4.5 experience, skills and education
 
 - Added a static experience section after Projects and linked it from desktop and mobile navigation. The owner confirmed industrial training in web development at IndyBytes in Mohali, Punjab during 2026 for approximately six months. Exact dates, an official title and responsibilities remain unconfirmed.

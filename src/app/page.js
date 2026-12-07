@@ -4,6 +4,8 @@ import About from '../components/About';
 import Skills from '../components/Skills';
 import Projects from '../components/Projects';
 import Contact from '../components/Contact';
+import GitHubActivity from '../components/GitHubActivity';
+import { readActivitySnapshot } from '../lib/github-activity';
 
 // JSON-LD structured data — helps Google understand who you are
 // and can trigger a Knowledge Panel in search results
@@ -41,7 +43,8 @@ const jsonLd = {
   ],
 };
 
-export default function Home() {
+export default async function Home() {
+  const activity = await readActivitySnapshot('public/data/github-activity.json');
   return (
     <>
       {/* Inject JSON-LD into the page <head> */}
@@ -57,6 +60,7 @@ export default function Home() {
         <section id="skills" tabIndex={-1} aria-labelledby="skills-heading">
           <Skills />
         </section>
+        <GitHubActivity snapshot={activity?.snapshot ?? null} />
         <About />
         {/* <section id="journey">
           <Journey />

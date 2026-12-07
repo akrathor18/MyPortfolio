@@ -68,6 +68,18 @@ Use a trusted generation step with a restricted secret, never a `NEXT_PUBLIC_` v
 
 ### Architecture figures · Phase 5
 
+### GitHub activity snapshot · Phase 4.6
+
+The homepage reads optional `public/data/github-activity.json` during static generation. No file means the truthful unavailable state. The production build never calls GitHub and never needs credentials. Manual refresh uses `npm run update:github-activity`, which reads `GITHUB_ACTIVITY_TOKEN` from its process environment, calls the official GraphQL contribution calendar, validates an allowlisted snapshot and atomically replaces the prior file. Failed calls retain an existing file and timestamp.
+
+Schema version 1 contains only username, profile URL, ISO date range, successful UTC retrieval timestamp, total, and chronological calendar weeks. Each day contains ISO date, nonnegative count and GitHub contribution level. No repository, message, organization, email or token fields are represented. The owner authorized publishing daily counts, dates, levels and derived aggregate statistics including anonymized private/internal contribution counts. Classic PAT minimum is `read:user` for private contribution counts. Do not grant `repo`. Fine-grained PAT public repository access alone does not guarantee private contribution inclusion. Compare public profile counts before publication.
+
+Refresh locally by setting `GITHUB_ACTIVITY_TOKEN` in the shell process, then run `npm run update:github-activity`. Inspect the generated JSON for schema, identity, date range, totals and fields. Run lint, tests and build, then validate the export. Updating the source snapshot alone does not update Firebase. The next separately authorized deployment must publish the newly built export.
+
+Proposed future refresh, pending owner approval: refresh manually monthly with a short-lived classic token limited to `read:user`, validate and inspect the snapshot, then perform the existing explicit release process. A scheduled workflow would need a protected Actions secret, trusted-branch-only execution, retention of the prior valid file, artifact validation and a separately approved Firebase publication mechanism. No scheduled workflow or automatic deployment is configured.
+
+Statistics sum validated daily counts, count positive days, and compute the longest run of consecutive positive dates. Missing dates invalidate the snapshot rather than becoming zero. Snapshots older than 14 days are marked stale while preserving the original retrieval time. The mobile calendar displays twelve recent weeks, with the accessible full-range daily-list disclosure and full-range statistics; desktop shows the complete calendar. No real snapshot is currently available, so the exported page uses the unavailable state.
+
 Recommend small **inline static SVG** illustrations in server-rendered figures for the three featured studies. Use a `viewBox`, CSS variable fills and strokes, unique title/description IDs, and a caption with the equivalent ordered text flow. An embedded SVG element inherits theme variables. A file referenced through an image tag would require its own theme handling. Use a vertical arrangement at narrow widths or show the complete stacked text alternative when shrinking would make labels illegible.
 
 | Option | Fit and cost |

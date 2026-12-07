@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "lint": "eslint",
-    "validate:export": "node scripts/validate-export.mjs"
+    "validate:export": "node scripts/validate-export.mjs",
+    "update:github-activity": "node --env-file-if-exists=.env.local scripts/update-github-activity.mjs",
+    "test:github-activity": "node scripts/github-activity.test.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.562.0",
