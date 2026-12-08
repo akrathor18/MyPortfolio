@@ -15,7 +15,7 @@ Record significant changes under Added, Changed, Fixed, Removed or Security. Inc
 
 ### Phase 4.6 GitHub activity
 
-- Retrieved and validated the owner-authorized contribution calendar using GITHUB_ACTIVITY_TOKEN. Public and anonymized private/internal aggregate counts are authorized. The exported snapshot contains dates, counts, GitHub intensity levels, range, total and retrieval time only.
+- Retrieved and validated the owner-authorized contribution calendar using ACTIVITY_TOKEN. Public and anonymized private/internal aggregate counts are authorized. The exported snapshot contains dates, counts, GitHub intensity levels, range, total and retrieval time only.
 - Added custom desktop heatmap, twelve-week mobile view, accessible date-list disclosure, statistics, profile link and unavailable/stale states. Displayed timestamps use India Standard Time.
 - Added isolated validation/statistics tests and the manual refresh command. Production builds consume an existing valid snapshot or emit the unavailable state without network access.
 - The owner subsequently confirmed the real calendar is visible. The earlier screenshot set is absent from this checkout. Phase 4.7 re-ran the existing contribution tests and checked homepage rendering. Generator failure injection, calendar-specific responsive captures, assistive technology and private-data export review remain on the final validation backlog.

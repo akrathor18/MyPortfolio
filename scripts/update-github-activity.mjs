@@ -4,10 +4,10 @@ import { fileURLToPath } from 'node:url';
 import { validateSnapshot } from '../src/lib/github-activity.js';
 
 const output = fileURLToPath(new URL('../public/data/github-activity.json', import.meta.url));
-const token = process.env.GITHUB_ACTIVITY_TOKEN;
+const token = process.env.ACTIVITY_TOKEN;
 
 if (!token) {
-  console.error('Set GITHUB_ACTIVITY_TOKEN in the local process environment before refreshing GitHub activity.');
+  console.error('Set ACTIVITY_TOKEN in the local process environment before refreshing GitHub activity.');
   process.exitCode = 1;
 } else {
   try {
