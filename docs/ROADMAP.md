@@ -14,10 +14,12 @@ Each subsequent phase requires approval before implementation. Deployment requir
 | 1 | Technical foundation | Completed | Clean Linux lint, build and exact-case export validation passed |
 | 2 | Content modernization | Completed | Updated profile, approved skills, source-verified project summaries and matching metadata |
 | 3 | UI/UX design planning | Completed (documentation) | Owner-approved design direction recorded, semantic tokens calculated, responsive wireframes and implementation plan prepared |
-| 4 | UI/UX implementation | Hero and showcase visually approved. Phase 4.5 implemented, awaiting visual review. | Review the [experience, skills and education captures](design/4.5-review/) before Phase 4.6. |
-| 5 | Technical case studies | Pending approval | Verify case-study decisions, challenges and outcomes. Trace and illustrate the architecture of StudyHub, ChatSpark and UrbanMart, with equivalent text and source evidence. |
+| 4 | UI/UX implementation | Owner confirmed the actual contribution calendar is visible and authorized Phase 4.7. Case studies implemented, awaiting visual review. | Review the [five case studies and gallery](design/4.7-review/). Phase 4.8 requires separate approval. |
+| 5 | Further technical case-study work | Pending separate approval | Phase 4.7 delivers the five source-reviewed articles and diagrams. Any deeper follow-up requires a defined scope. |
 | 6 | Performance, accessibility and SEO | Pending approval | Measured checks and documented limitations |
 | 7 | Final testing and deployment | Pending approval | Regression and Hosting checks, then approved release |
+
+Phase 4.5 received owner visual approval. Phase 4.6 adds the authorized static GitHub calendar. Refreshes are manual. No scheduled workflow or automatic deployment was added.
 
 To repeat export validation without deploying, use a clean Linux checkout on a case-sensitive filesystem with Node.js 20.11.1. Run `npm ci`, `npm run lint`, `npm run build` and `npm run validate:export -- --exact-case`. A push to `master` triggers the production workflow.
 
@@ -35,7 +37,7 @@ Use the [design system](DESIGN_SYSTEM.md), [interaction specification](UI_UX.md)
 
 - Confirm official training title, dates, publishable responsibilities, availability and project metrics.
 - Phase 4.1 established the theme and typography foundations. Phase 4.2 added the shared shell and selector integration. Phase 4.3R browser testing confirmed that Space opens the mobile disclosure, Tab reaches its section links and Escape closes it with focus returned to the trigger.
-- Approve a GitHub contribution data credential and visibility scope before connecting the official calendar. Confirm the refresh cadence and any future scheduled publication.
+- The owner authorized aggregate contribution visibility. Confirm refresh cadence and any future scheduled publication separately.
 - Keep the Gmail compose action unless the owner approves a provider-independent email action.
 - Approve any dependency upgrades or deployment infrastructure changes separately.
 

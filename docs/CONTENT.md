@@ -67,3 +67,17 @@ The owner updates the PDF directly on GitHub. Keep the existing URL and browser 
 
 ## Publishing rules
 Verify links, resume version, employment dates, project capabilities and quantitative claims. Never invent metrics, awards, testimonials or responsibilities. Distinguish personal projects, training and client work. Do not disclose confidential client details.
+
+## Phase 4.7 case-study evidence
+
+The owner confirmed the actual GitHub calendar is visible. The following source revisions support the engineering articles. A diagram follows one named operation in each application.
+
+| Project | Operation traced | Evidence |
+|---|---|---|
+| StudyHub | Paginated note queries, five-minute Redis entries and invalidation after writes | [Notes controller](https://github.com/akrathor18/Note-sharing-app/blob/3477ad860e714fb3ed674db750c95fc635fb9945/backend/controllers/notes.controller.js) |
+| ChatSpark | Conversation access, server-side encryption, temporary IDs for optimistic messages and reset-token expiry | [Message service](https://github.com/akrathor18/ChatSpark/blob/ff445eba6fe688e9687db69f9649283655eac374/server/src/services/message.service.ts), [client store](https://github.com/akrathor18/ChatSpark/blob/ff445eba6fe688e9687db69f9649283655eac374/client/features/chat/store/useMessageStore.ts), [account service](https://github.com/akrathor18/ChatSpark/blob/ff445eba6fe688e9687db69f9649283655eac374/server/src/services/auth.service.ts) |
+| UrbanMart | Order price snapshots, signature verification and separate stock-update paths for Razorpay and COD | Payment and order services linked in the UrbanMart entry above |
+| InventLab | Admin-gated product mutations, SQLite via Sequelize, per-product stock thresholds and dashboard counts | [Product routes](https://github.com/Kashina69/InventLabs/blob/cbcd174e463666fc5115478b64b418bb2156d1cf/server/src/modules/product/product.route.ts), [dashboard controller](https://github.com/Kashina69/InventLabs/blob/cbcd174e463666fc5115478b64b418bb2156d1cf/server/src/modules/dashboard/dashboard.controller.ts) |
+| ShopHub | React app context, browser-persisted cart and simulated checkout | [Application state](https://github.com/akrathor18/ShopHub/blob/6f786df95e2331c373fe195772c2dc5dafdc769d/src/App.jsx), [checkout](https://github.com/akrathor18/ShopHub/blob/6f786df95e2331c373fe195772c2dc5dafdc769d/src/pages/Checkout.jsx) |
+
+InventLab’s source supports dashboard queries and role-specific workflows. Cross-client push delivery and live analytics for every chart remain unverified. The case studies describe implemented paths without claims about deployment scale, commercial transactions or measured performance.

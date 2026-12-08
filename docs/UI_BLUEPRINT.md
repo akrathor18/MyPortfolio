@@ -142,3 +142,9 @@ Root layout
 ~~~
 
 Theme changes swap tokens only. Component order, screenshot content, focus order and intrinsic heights are identical across themes. Use region headings and spacing to establish hierarchy even when shadows and backgrounds are unavailable.
+
+## Phase 4.7 detail layout as built
+
+Return link → introduction and lead screenshot → project facts → overview, problem and solution → features → architecture figure and equivalent prose → engineering decisions and expandable development notes → technology links → screenshot gallery → adjacent projects and homepage exits.
+
+The introduction and feature columns expand at 52rem. At 40rem, the gallery, architecture explanation and adjacent links can use two columns. Smaller screens follow document order. The diagram keeps its vertical reading direction across widths.

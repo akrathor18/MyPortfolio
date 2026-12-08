@@ -98,3 +98,7 @@ Use labeled neutral boxes for frontends, rounded service boxes for backends, cyl
 | UrbanMart | React, Express, Prisma, PostgreSQL and Razorpay payment verification | Trace checkout, verification, order creation and stock mutation to their source. Verify order and transaction boundaries before diagramming. |
 
 Phase 5 must map each drawn edge and claimed decision to source at a recorded revision or owner-confirmed evidence. Skip any unsupported node or flow, including assumed webhooks, deployments or encryption boundaries. Use the existing source pointers as a starting point. [Verified project evidence](CONTENT.md)
+
+## Implemented project case studies
+
+The static project route owns metadata, route enumeration and a direct import of its scoped stylesheet. It passes a project record, neighboring records in the original detail-page sequence and a case-study record to a shared server component. The latter renders editorial content and an inline SVG from a short workflow with named operations. Each figure has a visible textual equivalent. Only the gallery receives client state, and its input is limited to the screenshot records. Its native dialog loads the selected original on open. The browser-frame lead image reuses the existing WebP preview.

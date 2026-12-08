@@ -81,3 +81,7 @@ Check `git diff --check` and scope per batch. The repository has no dedicated te
 ## Decisions and release dependencies
 
 The baseline design can use existing packages and platform APIs. Installing `next-themes`, Mermaid tooling, an image conversion package or any other dependency requires owner approval. External graph services, credentials, scheduled publication or a contact-provider change need separate decisions. While those decisions are pending, keep the existing contact action and show the public GitHub profile with an accurate data state. Training details and metrics require verified facts before publication. Resolve the 17 Linux dependency advisories in the separate pre-release task. [Roadmap and approval gates](ROADMAP.md)
+
+## Phase 4.7 delivery
+
+Owner authorization brought the five engineering articles, source verification and architecture figures into this batch. The route template, static SVG and native gallery dialog share one implementation across all five URLs. Review both themes, thumbnail focus restoration, diagrams and navigation in the screenshot set before visual sign-off. Phase 4.8 awaits separate authorization.

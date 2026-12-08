@@ -4,12 +4,21 @@ Record significant changes under Added, Changed, Fixed, Removed or Security. Inc
 
 ## Unreleased
 
+### Phase 4.7 project case studies
+
+- Reused the static project route and metadata generation for five engineering articles. Each includes project facts, a real screenshot, an annotated workflow, technical decisions, technology documentation links, gallery and adjacent project navigation. Source revisions and limits are recorded in CONTENT.md.
+- The native gallery dialog supports image controls, arrow keys, Escape, named buttons and thumbnail focus restoration. CSS is imported directly by the project route. The lead image reuses a WebP preview and the gallery retains the original image URLs and lazy loading.
+- Windows baseline lint, production build and export validation passed. The baseline export referenced 56 static assets. The redesigned export referenced 57. Owner confirmation of the actual calendar and authorization of this batch do not close earlier outstanding validation.
+- Final Windows lint, production build, export validator, contribution tests and whitespace check exited 0. The export validator covered five project routes, custom 404, sitemap, robots and 57 assets. The existing contribution suite emitted a Node module-type warning. The only WSL distribution was Docker Desktop and its Linux engine was unavailable. Final Linux exact-case validation remains pending.
+- Chrome computed styles showed a two-column development hero at 1440px and responsive grid styling in the production export. Browser review prompted a bounded lead preview for the tall UrbanMart storefront screenshot. Its original is available in full in the gallery.
+- Owner visual review is pending. See [browser captures](design/4.7-review/README.md). The homepage implementation, the contribution snapshot and the three complete exported resume anchors were preserved.
+
 ### Phase 4.6 GitHub activity
 
 - Retrieved and validated the owner-authorized contribution calendar using GITHUB_ACTIVITY_TOKEN. Public and anonymized private/internal aggregate counts are authorized. The exported snapshot contains dates, counts, GitHub intensity levels, range, total and retrieval time only.
 - Added custom desktop heatmap, twelve-week mobile view, accessible date-list disclosure, statistics, profile link and unavailable/stale states. Displayed timestamps use India Standard Time.
 - Added isolated validation/statistics tests and the manual refresh command. Production builds consume an existing valid snapshot or emit the unavailable state without network access.
-- Review screenshots are saved in design/4.6-review/. Lint, build, export and visual checks recorded after completion.
+- The owner subsequently confirmed the real calendar is visible. The earlier screenshot set is absent from this checkout. Phase 4.7 re-ran the existing contribution tests and checked homepage rendering. Generator failure injection, calendar-specific responsive captures, assistive technology and private-data export review remain on the final validation backlog.
 
 ### Phase 4.5 experience, skills and education
 

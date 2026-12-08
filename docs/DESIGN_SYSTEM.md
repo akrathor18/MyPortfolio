@@ -107,3 +107,7 @@ Use `repeat(n,minmax(0,1fr))` and natural-height rows. Give grid and flex childr
 ## Theme contract
 
 Default mode is System. Resolve via `prefers-color-scheme`. Persist an explicit Light or Dark override and restore System by clearing it. Use an accessible three-choice native control labeled “Color theme”. Match browser controls with `color-scheme`. Render theme-neutral DOM in both modes. Bootstrap timing, hydration and storage failure behavior are specified in [Architecture](ARCHITECTURE.md).
+
+## Project detail presentation
+
+Case studies reuse existing surface, foreground, border and emerald focus tokens in both themes. Give the product name the strongest typographic emphasis and identify the project category in Geist Mono. Use a single framed screenshot in the introduction, a compact metadata strip and open editorial sections with a 68-character reading measure. Separate diagram nodes with labeled, directional arrows. Use contained screenshot images and static feedback without decorative motion.
