@@ -4,6 +4,12 @@ Record significant changes under Added, Changed, Fixed, Removed or Security. Inc
 
 ## Unreleased
 
+### Phase 5 case-study audit
+
+- Reconciled InventLab and ShopHub against read-only repository revisions. Removed InventLab's unsupported real-time wording and documented the difference between repository README claims and inspected API/query behavior. Confirmed ShopHub checkout is simulated and orders are stored in the browser.
+- Added repository revision references and explicit source-code, documentation, owner-confirmed and unverified claim categories to CONTENT.md. Existing project slugs, links and screenshot paths remain unchanged.
+- Baseline lint completed. Build output reports Google Fonts fetch failures in this environment, so production build status requires an isolated rerun. Export validation reported five routes and 56 assets before the latest content updates. Linux exact-case and outstanding Phase 4.6 checks remain pending.
+
 ### Phase 4.8 visual consistency
 
 - Refined Contact cards and calls to action with semantic surface, border, accent and focus tokens. Preserved verified destinations and the existing Gmail compose behavior. Fixed the malformed email text class and added safe external-link attributes.

@@ -55,7 +55,30 @@ Full-stack e-commerce project built with React, Express, Prisma, and PostgreSQL.
 
 ### Other projects
 
-InventLab and ShopHub retain their existing portfolio entries. Their case-study reviews are outside Phase 2.
+InventLab and ShopHub repository checks for Phase 5 are recorded below.
+
+### InventLab
+
+The repository display name is **Invent Labs**. The portfolio label **InventLab** is retained to preserve the existing project name and route. Its README identifies the project as a hackathon collaboration by Prince Rawat and Ashish. The source tree supports Next.js/TypeScript, Express/TypeScript, SQLite through Sequelize, authenticated product routes with admin-only mutations, threshold-based low-stock queries, dashboard aggregate queries, and inventory logs. The checked source uses ordinary API requests. It contains no Socket.IO, WebSocket, Server-Sent Events or polling-based inventory refresh. Use “stock updates” and “dashboard summary” rather than “real-time updates.” The README's “real-time insights” wording is broader than the inspected implementation evidence.
+
+- Repository reviewed read-only at revision `cbcd174e463666fc5115478b64b418bb2156d1cf`: [InventLab](https://github.com/Kashina69/InventLabs/tree/cbcd174e463666fc5115478b64b418bb2156d1cf).
+- Project name, hackathon attribution, intended purpose and stack: repository README. Route authorization: `server/src/modules/product/product.route.ts`. Threshold alert and summary behavior: `server/src/modules/alerts/alerts.controller.ts` and `server/src/modules/dashboard/dashboard.controller.ts`.
+- The README documents real-time updates, analytics, reports and email alerts. Source inspection did not verify push-based live updates or every advertised report/notification flow. Competition placement or awards are not claimed.
+
+### ShopHub
+
+The repository README and source identify a React/Vite/Tailwind storefront hosted on Firebase. Product browsing, filtering, wishlist and cart state use React application context; cart and wishlist are persisted in local storage. Checkout waits locally to simulate processing, creates a browser-stored order and collects no payment. Orders and account state are local to that browser. The design screenshot and source links remain the existing verified project destinations.
+
+- Repository reviewed read-only at revision `6f786df95e2331c373fe195772c2dc5dafdc769d`: [ShopHub](https://github.com/akrathor18/ShopHub/tree/6f786df95e2331c373fe195772c2dc5dafdc769d).
+- README and implementation inspected in `src/App.jsx`, `src/utils/localStorage.js`, and `src/pages/Checkout.jsx`.
+- No backend, payment collection, server order persistence or production transaction is represented in this case study.
+
+### Evidence classification
+
+- **Source-code verified:** implementation paths read from the project repositories at the revisions linked here. This establishes code behavior, not deployment or operational reliability.
+- **Documentation supported:** README descriptions that are not independently confirmed in the inspected implementation are called out as such and are not expanded into stronger claims.
+- **Owner confirmed:** the owner confirmed the GitHub contribution calendar is visible. This does not verify project deployment behavior or project metrics.
+- **Unverified:** InventLab push/live update delivery and some README-listed reporting and notification claims. No production scale, performance numbers, commercial outcomes, guarantee, award or competition ranking is asserted.
 
 ## Links
 - Portfolio: https://ashish-codes.web.app/

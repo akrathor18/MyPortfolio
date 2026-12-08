@@ -14,12 +14,12 @@ Each subsequent phase requires approval before implementation. Deployment requir
 | 1 | Technical foundation | Completed | Clean Linux lint, build and exact-case export validation passed |
 | 2 | Content modernization | Completed | Updated profile, approved skills, source-verified project summaries and matching metadata |
 | 3 | UI/UX design planning | Completed (documentation) | Owner-approved design direction recorded, semantic tokens calculated, responsive wireframes and implementation plan prepared |
-| 4 | UI/UX implementation | Phase 4.8 implemented, awaiting owner visual review. | Review the Contact, Footer and custom 404 refinements before the next major phase. |
-| 5 | Further technical case-study work | Pending separate approval | Phase 4.7 delivers the five source-reviewed articles and diagrams. Any deeper follow-up requires a defined scope. |
+| 4 | UI/UX implementation | Owner approved Phase 4.8. | Visual refinement complete from owner perspective. |
+| 5 | Project case study audit and completion | In progress | Verify five case studies against repository source and document claim classifications and validation status. |
 | 6 | Performance, accessibility and SEO | Pending approval | Measured checks and documented limitations |
 | 7 | Final testing and deployment | Pending approval | Regression and Hosting checks, then approved release |
 
-Phase 4.5 and 4.6 received owner approval, including confirmation that the actual contribution calendar is visible. Phase 4.7 case studies and Phase 4.8 consistency refinements are implemented and awaiting visual review. Refreshes remain manual. No scheduled workflow or automatic deployment was added.
+Phase 4.5 and 4.6 received owner approval, including confirmation that the actual contribution calendar is visible. The owner approved Phase 4.8. GitHub activity refreshes remain manual. No scheduled workflow or automatic deployment was added.
 
 To repeat export validation without deploying, use a clean Linux checkout on a case-sensitive filesystem with Node.js 20.11.1. Run `npm ci`, `npm run lint`, `npm run build` and `npm run validate:export -- --exact-case`. A push to `master` triggers the production workflow.
 

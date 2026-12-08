@@ -173,7 +173,7 @@ html { scroll-padding-top: calc(var(--site-header-height) + 8px); }
 }
 .not-found-content { width: min(100%, 42rem); }
 .not-found-label { color: var(--accent-foreground); font: 500 .9rem/1.5 var(--font-geist-mono), monospace; }
-.not-found-code { margin-block: .75rem .25rem; font: 700 clamp(2.5rem, 8vw, 5rem)/1.05 var(--font-geist-mono), monospace; letter-spacing: -.055em; }
+.not-found-content h1{ margin-block: .75rem .25rem; font: 700 clamp(2.5rem, 8vw, 5rem)/1.05 var(--font-geist-mono), monospace; letter-spacing: -.055em; }
 .not-found-title { margin-bottom: 1rem; font-size: clamp(1.7rem, 4vw, 2.4rem); font-weight: 700; line-height: 1.15; letter-spacing: -.04em; }
 .not-found-title span { color: var(--accent-foreground); }
 .not-found-copy { max-width: 52ch; color: var(--secondary-foreground); font-size: 1.1rem; line-height: 1.7; }

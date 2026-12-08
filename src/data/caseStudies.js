@@ -53,7 +53,7 @@ export const caseStudies = {
       ['Inventory reporting', 'The dashboard API aggregates product counts, categories and stock conditions for a business. Admin and staff views support different workflows.'],
     ],
     flow: ['Next.js dashboard', 'Request inventory summary', 'Express dashboard API', 'Aggregate with Sequelize', 'SQLite'],
-    caption: 'The dashboard store requests a summary from the API. The controller uses Sequelize queries against SQLite to compute inventory totals and low-stock counts.',
+    caption: 'The dashboard requests a summary from the API. The controller uses Sequelize queries against SQLite to compute inventory totals and low-stock counts. The inspected source does not show a push-based live update channel.',
     decisions: [
       ['Making thresholds product-specific', 'A single cutoff would treat fast-moving and slow-moving items alike. Each product carries a threshold, which the alerts query compares with its current stock.'],
       ['Reading the inventory history', 'A current quantity shows what is available. Sale and restock logs preserve the movement behind that number, giving the team a separate view for reviewing inventory changes.'],

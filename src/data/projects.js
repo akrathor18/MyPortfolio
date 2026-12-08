@@ -437,18 +437,18 @@ learnings: [
         title: 'InventLab',
         year: '2025',
         description:
-            'A real-time inventory management system built during a hackathon to track stock, sales, and inventory movements.',
+            'An inventory management system built during a hackathon to track products, stock levels, and inventory movements.',
         problem:
-            'Small businesses and teams often lack a simple system to track inventory changes, sales, and stock levels in real time.',
+            'Small businesses and teams need a clear way to manage products, record stock changes, and review inventory levels.',
         solution:
             'Developed an inventory management system that allows users to manage products, update stock on sales or restocks, and view inventory activity through a dashboard.',
 
         whyBuilt: "I built InventLab during a hackathon to understand how real-world inventory systems work under time constraints. The goal was to design a practical solution for tracking stock movements while collaborating effectively as a team.",
         longDescription:
-            'InventLab is a hackathon-built inventory management system focused on simplicity and real-time tracking. The application allows teams to manage products, monitor stock levels, and log inventory actions such as sales and restocking. The project emphasized teamwork, clear API design, and building practical features within a limited time frame.',
+            'InventLab is a hackathon-built inventory management system for managing products, reviewing current stock levels, and recording actions such as sales and restocking. Dashboard queries summarize inventory and identify products below their configured stock thresholds.',
         features: [
             'Product creation and management',
-            'Real-time stock updates',
+            'Stock updates for sales and restocking',
             'Inventory action logs (sale, restock)',
             'Low-stock indicators',
             'Dashboard overview of inventory status',
@@ -470,7 +470,7 @@ learnings: [
             {
                 id: "dashboard",
                 title: "Inventory Dashboard",
-                description: "Provides a real-time overview of stock levels, products, categories, low-stock alerts, and recent inventory activity.",
+                description: "Provides an overview of stock levels, products, categories, low-stock alerts, and recent inventory activity.",
                 image: "/Projects/inventlabs/dashboard.PNG",
                 width: 1366,
                 height: 682,
@@ -479,7 +479,7 @@ learnings: [
             {
                 id: "inventory",
                 title: "Inventory Management",
-                description: "Manage products with stock levels, categories, thresholds, and real-time status indicators.",
+                description: "Manage products with stock levels, categories, thresholds, and current status indicators.",
                 image: "/Projects/inventlabs/inventory.PNG",
                 width: 1360,
                 height: 633,
