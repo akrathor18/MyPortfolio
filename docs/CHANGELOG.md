@@ -4,6 +4,13 @@ Record significant changes under Added, Changed, Fixed, Removed or Security. Inc
 
 ## Unreleased
 
+### Phase 4.8 visual consistency
+
+- Refined Contact cards and calls to action with semantic surface, border, accent and focus tokens. Preserved verified destinations and the existing Gmail compose behavior. Fixed the malformed email text class and added safe external-link attributes.
+- Replaced the pulsing, decorative 404 composition with a compact responsive error message and direct return and project actions. Static routing is unchanged.
+- Lint, production build, export validation and diff check passed on Windows. Chrome, screenshot capture and detailed interactive browser verification remain pending. Linux exact-case validation and the Phase 4.6 follow-up backlog remain open.
+- Phase 4.8 is implemented and awaits owner visual review.
+
 ### Phase 4.7 project case studies
 
 - Reused the static project route and metadata generation for five engineering articles. Each includes project facts, a real screenshot, an annotated workflow, technical decisions, technology documentation links, gallery and adjacent project navigation. Source revisions and limits are recorded in CONTENT.md.
