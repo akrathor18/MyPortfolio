@@ -37,11 +37,25 @@ console.log('GitHub activity validation, date boundaries, statistics and fallbac
 // Exercise the actual CLI against a temporary portfolio tree. The preload exists
 // only in the child process and never touches the production refresh entry point.
 function installMock() {
-  globalThis.fetch = async (_url, options) => {
+  globalThis.fetch = async (url, options) => {
     const mode = process.env.TEST_MODE;
     const marker = process.env.ACTIVITY_TOKEN;
     if (mode === 'network') throw new Error(marker);
-    const headers = { 'x-oauth-scopes': mode === 'scope' ? '' : 'read:user' };
+    const scopesByMode = {
+      scope: '', excessive: ' repo , read:user ', broader: 'user', unknown: marker,
+      normalized: ' read:user , read:user ', missingScopes: null, restVerified: null,
+      restExcess: null, restDenied: null, restEmpty: null,
+    };
+    let scopes = Object.hasOwn(scopesByMode, mode) ? scopesByMode[mode] : 'read:user';
+    if (url === 'https://api.github.com/user') {
+      if (options.method !== 'HEAD' || options.headers.Authorization !== 'Bearer ' + marker) throw new Error(marker);
+      if (mode === 'restDenied') return new Response(null, { status: 401 });
+      const restScopes = { missingScopes: null, restVerified: 'read:user', restExcess: 'repo, read:user', restEmpty: '' };
+      if (!Object.hasOwn(restScopes, mode)) throw new Error(marker);
+      scopes = restScopes[mode];
+      return new Response(null, { headers: scopes === null ? {} : { 'x-oauth-scopes': scopes } });
+    }
+    const headers = scopes === null ? {} : { 'x-oauth-scopes': scopes };
     if (mode === 'expired') return new Response(marker, { status: 401 });
     if (mode === 'limit') return new Response(marker, { status: 429 });
     if (mode === 'malformed') return new Response(marker, { headers });
@@ -81,25 +95,32 @@ try {
   const target = join(workspace, 'public/data/github-activity.json');
   const previous = JSON.stringify({ ...fixture(), fetchedAt: '2024-03-18T00:00:00Z' });
   await writeFile(target, previous);
-  const marker = 'test-only-private-marker';
+  const marker = 'ghp_test-only-private-marker';
   const cases = {
     missing: /Missing activity credential/, expired: /denied access/, limit: /rate limit/,
     graphql: /GraphQL returned errors/, network: /network request/, malformed: /Invalid API response/,
-    scope: /scoped only/, identity: /verified contribution calendar/, viewer: /verified contribution calendar/,
+    missingScopes: /REST X-OAuth-Scopes: missing/, restEmpty: /REST X-OAuth-Scopes: empty/,
+    restVerified: /REST X-OAuth-Scopes: read:user/, restDenied: /denied access/,
+    restExcess: /REST X-OAuth-Scopes: read:user, repo/, excessive: /GraphQL X-OAuth-Scopes: read:user, repo/,
+    normalized: /GraphQL X-OAuth-Scopes: read:user\./, unknown: /unrecognized scope/, broader: /scoped only/,
+    wrongType: /classic personal access token/, scope: /GraphQL X-OAuth-Scopes: empty/, identity: /verified contribution calendar/, viewer: /verified contribution calendar/,
     incomplete: /invalid or incomplete snapshot/, success: /Validated and wrote/,
   };
   for (const [mode, message] of Object.entries(cases)) {
+    await writeFile(target, previous);
+    const success = ['success', 'normalized', 'restVerified'].includes(mode);
+    const credential = mode === 'wrongType' ? 'unsupported-marker' : marker;
     const result = spawnSync(process.execPath, ['--import', './mock.mjs', 'scripts/update-github-activity.mjs'], {
       cwd: workspace, encoding: 'utf8',
-      env: { TEST_MODE: mode, ACTIVITY_TOKEN: mode === 'missing' ? '' : marker },
+      env: { TEST_MODE: mode, ACTIVITY_TOKEN: mode === 'missing' ? '' : credential },
     });
     if (result.error) throw result.error;
     const log = result.stdout + result.stderr;
-    assert.equal(result.status, mode === 'success' ? 0 : 1, mode);
+    assert.equal(result.status, success ? 0 : 1, mode);
     assert.match(log, message);
-    assert.ok(!log.includes(marker), mode + ' leaked mock metadata');
+    assert.ok(!log.includes(credential), mode + ' leaked mock metadata');
     const saved = await readFile(target, 'utf8');
-    if (mode === 'success') {
+    if (success) {
       const snapshot = validateSnapshot(JSON.parse(saved));
       assert.ok(snapshot.fetchedAt > JSON.parse(previous).fetchedAt);
       assert.ok(snapshot.totalContributions >= 365);
