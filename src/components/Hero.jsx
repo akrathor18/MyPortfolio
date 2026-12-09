@@ -1,7 +1,7 @@
 import Link from 'next/link';
-import { ArrowRight, CodeXml, Download, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowRight, CodeXml, Download, Github, Linkedin, Mail, Pause, Play } from 'lucide-react';
 import { FaReact, FaNodeJs } from 'react-icons/fa';
-import { SiNextdotjs, SiMongodb, SiPostgresql } from 'react-icons/si';
+import { SiTypescript, SiNextdotjs, SiMongodb, SiPostgresql } from 'react-icons/si';
 import { projects } from '../data/projects';
 
 const technologies = [
@@ -12,20 +12,24 @@ const technologies = [
   ['postgres', SiPostgresql],
 ];
 
-const sample = [
-  [<><b>export default function</b> <i>Home</i>() {'{'}</>],
-  [<>  <b>return</b> (</>],
-  [<>    &lt;<i>main</i>&gt;</>],
-  ...['Hero', 'Projects', 'Skills', 'About', 'Contact'].map(name => [<>      &lt;<em>{name}</em> /&gt;</>]),
-  [<>    &lt;/<i>main</i>&gt;</>],
-  [<>  );</>],
-  [<>{'}'}</>],
+const profileLines = [
+  <><b>const</b> <i>developer</i> = {'{'}</>,
+  <>  name: <em>{'"Ashish Kumar"'}</em>,</>,
+  <>  role: <em>{'"Full Stack Developer"'}</em>,</>,
+  <>  stack: [</>,
+  <>    <em>{'"React"'}</em>, <em>{'"Next.js"'}</em>,</>,
+  <>    <em>{'"Node.js"'}</em>, <em>{'"Express"'}</em>,</>,
+  <>    <em>{'"MongoDB"'}</em>, <em>{'"PostgreSQL"'}</em></>,
+  <>  ],</>,
+  <>  focus: <em>{'"Scalable Web Apps"'}</em>,</>,
+  <>  openToWork: <b>true</b></>,
+  <>{'};'}</>,
 ];
 
 function DeveloperIllustration() {
   return (
-    <div className="developer-stage" aria-hidden="true">
-      <svg className="developer-orbit" viewBox="0 0 640 420" fill="none">
+    <div className="developer-stage">
+      <svg aria-hidden="true" className="developer-orbit" viewBox="0 0 640 420" fill="none">
         <defs>
           <linearGradient id="hero-orbit" x1="32" y1="330" x2="609" y2="112" gradientUnits="userSpaceOnUse">
             <stop stopColor="var(--accent-teal)" stopOpacity=".05" />
@@ -38,22 +42,27 @@ function DeveloperIllustration() {
       <div className="developer-editor">
         <div className="developer-editor-bar">
           <span className="developer-window-dots"><span /><span /><span /></span>
-          <span className="developer-file"><FaReact size={16} /> portfolio.jsx</span>
+          <span className="developer-file"><SiTypescript aria-hidden="true" size={16} /> developer.ts</span>
+          <label className="developer-motion" title="Pause decorative motion">
+            <input type="checkbox" className="sr-only" aria-label="Pause decorative motion" />
+            <Pause size={14} aria-hidden="true" /><Play size={14} aria-hidden="true" />
+          </label>
         </div>
         <ol className="developer-code">
-          {sample.map(([code], index) => (
-            <li key={index}><span>{index + 1}</span><code>{code}</code></li>
+          {profileLines.map((code, index) => (
+            <li key={index} style={{ "--line": index }}><span aria-hidden="true">{index + 1}</span><code>{code}{index === profileLines.length - 1 && <span className="developer-cursor" aria-hidden="true" />}</code></li>
           ))}
         </ol>
+        <div className="developer-status"><span>Available for opportunities</span><span>TypeScript</span></div>
       </div>
-      <svg className="developer-orbit developer-orbit-front" viewBox="0 0 640 420" fill="none">
+      <svg aria-hidden="true" className="developer-orbit developer-orbit-front" viewBox="0 0 640 420" fill="none">
         <g transform="rotate(-24 320 219)">
           <path d="M630 219 A310 95 0 0 1 10 219" stroke="url(#hero-orbit)" strokeWidth="1.6" />
           <circle cx="445" cy="306" r="6" fill="var(--accent-foreground)" />
         </g>
       </svg>
-      {technologies.map(([name, Icon]) => (
-        <span key={name} className={`developer-tile developer-tile-${name}`}><Icon /></span>
+      {technologies.map(([name, Icon], index) => (
+        <span key={name} aria-hidden="true" style={{ "--tile": index }} className={`developer-tile developer-tile-${name}`}><span className="developer-badge"><Icon /></span></span>
       ))}
     </div>
   );

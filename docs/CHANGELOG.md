@@ -151,3 +151,7 @@ The starting working tree was clean at `4104ad3`. Baseline ESLint and the static
 ### Remaining issues
 - Browser download behavior for the existing resume link remains unverified. The PDF and download controls were preserved.
 - Browser interaction, responsive layout, rendered contrast, lightbox keyboard behavior, SEO and performance checks remain for their designated phases. The 17 Linux dependency advisories remain a separate pre-release task.
+
+## Hero developer profile
+
+Replaced the JSX preview with a TypeScript profile, coordinated CSS motion, a pause control and a compact mobile layout.

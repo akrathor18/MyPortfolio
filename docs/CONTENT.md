@@ -11,6 +11,8 @@ The profile and skill list below were supplied by the owner for Phase 2. Feature
 - Education: Diploma in Computer Science Engineering, Chandigarh College of Engineering and Technology (Diploma Wing), completed in 2026 with 81.9% overall.
 - Industrial training: Approximately six months of industrial training in web development at IndyBytes, Mohali, Punjab, in 2026.
 
+- Availability: Open to work. The owner requested ?Available for opportunities? in the hero editor.
+
 ### Experience copy
 
 "I completed approximately six months of industrial training at IndyBytes in Mohali. My focus is full-stack web development, from building interfaces to designing APIs and working with databases."
@@ -20,7 +22,7 @@ The existing Journey component is a personal learning timeline and is inactive. 
 ### Owner confirmation needed
 
 - Confirm the official training title, exact dates, and responsibilities that may be published. The training summary omits these details.
-- Confirm current availability before adding an availability claim. Review the already-public contact address before changing it.
+- Review the already-public contact address before changing it.
 - Confirm any project usage, duration, and performance metrics before adding them to the featured summaries. The reported StudyHub active-user count and UrbanMart development-hours estimate are withheld.
 
 ## Skills
