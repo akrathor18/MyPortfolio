@@ -133,3 +133,60 @@ try {
   await rm(workspace, { recursive: true, force: true });
 }
 console.log('Isolated CLI checks passed for missing credentials, API failures, preservation and a successful refresh.');
+
+// Exercise the release step with real files and a simulated public Hosting endpoint.
+const release = await mkdtemp(join(tmpdir(), 'activity-release-'));
+try {
+  const preload = join(release, 'hosting.mjs');
+  await writeFile(preload, `globalThis.fetch = async (url, options) => {
+    if (url.origin !== 'https://ashish-codes.web.app' || url.pathname !== '/data/github-activity.json'
+        || !url.searchParams.has('release_check') || options.cache !== 'no-store'
+        || options.headers) throw new Error('Unexpected Hosting request');
+    return new Response(process.env.LIVE_BODY, {status: Number(process.env.LIVE_STATUS)});
+  };`);
+  const old = JSON.stringify({ ...fixture(), fetchedAt: '2024-04-01T00:00:00Z' });
+  const newer = JSON.stringify({ ...fixture(), fetchedAt: '2024-05-01T00:00:00Z' }, null, 2) + '\n';
+  const invalid = JSON.stringify({ ...JSON.parse(newer), totalContributions: 999 });
+  const cases = [
+    // outcome, event, workspace bytes, Hosting bytes/status, selected source, deploy
+    ['success', 'push', newer, old, 'refreshed', true],
+    ['success', 'push', old, newer, 'deployed', true],
+    ['failure', 'push', old, newer, 'deployed', true],
+    ['failure', 'workflow_dispatch', newer, old, 'repository', true],
+    ['failure', 'push', null, newer, 'deployed', true],
+    ['failure', 'push', invalid, newer, 'deployed', true],
+    ['failure', 'push', newer, 404, 'repository', true],
+    ['failure', 'schedule', old, newer, 'deployed', false],
+    ['failure', 'schedule', newer, newer, 'deployed', false],
+    ['failure', 'schedule', newer, old, 'repository', true],
+    ['failure', 'push', null, 404, null],
+    ['failure', 'push', invalid, 404, null],
+    ['failure', 'push', newer, 503, null],
+    ['failure', 'push', newer, invalid, null],
+  ];
+  const step = new URL('./select-release-calendar.mjs', import.meta.url);
+  const { fileURLToPath } = await import('node:url');
+  for (const [outcome, event, input, live, source, deploy] of cases) {
+    const path = join(release, 'public/data/github-activity.json');
+    const output = join(release, 'output');
+    await mkdir(join(release, 'public/data'), { recursive: true });
+    await rm(path, { force: true });
+    if (input !== null) await writeFile(path, input);
+    await writeFile(output, '');
+    const result = spawnSync(process.execPath, ['--import', './hosting.mjs', fileURLToPath(step)], {
+      cwd: release, encoding: 'utf8',
+      env: { REFRESH_OUTCOME: outcome, GITHUB_EVENT_NAME: event, GITHUB_OUTPUT: output,
+        LIVE_STATUS: typeof live === 'number' ? String(live) : '200', LIVE_BODY: typeof live === 'string' ? live : '' },
+    });
+    if (result.error) throw result.error;
+    assert.equal(result.status, source ? 0 : 1, result.stderr);
+    assert.equal(await readFile(output, 'utf8'), source ? `deploy=${deploy}\nsource=${source}\n` : '');
+    if (source) {
+      assert.equal(await readFile(path, 'utf8'), source === 'deployed' ? live : input);
+      assert.equal(result.stderr.includes('::warning::'), outcome === 'failure');
+    }
+  }
+} finally {
+  await rm(release, { recursive: true, force: true });
+}
+console.log('Release checks passed for refresh, fallback, rollback protection, scheduled skips and blocked deployments.');
