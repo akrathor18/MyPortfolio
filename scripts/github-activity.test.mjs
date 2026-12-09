@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { spawnSync } from 'node:child_process';
+import { copyFile, mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { validateSnapshot, summarizeContributions, isSnapshotStale, readActivitySnapshot } from '../src/lib/github-activity.js';
@@ -15,10 +16,99 @@ assert.equal(validateSnapshot(fixture(),Date.parse('2026-12-03T00:00:00Z')).tota
 {
  const base=fixture();for(const mutate of [x=>x.weeks[0][1].date=x.weeks[0][0].date,x=>x.weeks[1][0].date='2024-03-04',x=>x.weeks[0][0].count=-1,x=>x.fetchedAt='nope',x=>x.totalContributions=0]){const x=structuredClone(base);mutate(x);assert.throws(()=>validateSnapshot(x,Date.parse('2026-12-03T00:00:00Z')));}
 }
+// A partial calendar can still have the right total when a missing day had zero activity.
+for (const removeDay of [
+  weeks => weeks[0].shift(),
+  weeks => weeks[0].splice(1, 1),
+  weeks => weeks.pop(),
+]) {
+  const partial = fixture();
+  removeDay(partial.weeks);
+  assert.throws(() => validateSnapshot(partial, Date.parse('2026-12-03T00:00:00Z')));
+}
 assert.deepEqual(summarizeContributions(fixture().weeks.flat()),{totalContributions:4,activeDays:4,longestStreak:3});
 {
  const x=fixture();assert.equal(isSnapshotStale(x,Date.parse('2026-12-20T00:00:00Z')),true);
  assert.equal(await readActivitySnapshot(join(tmpdir(),'missing-github-data.json')),null);
- const dir=await mkdtemp(join(tmpdir(),'activity-test-'));try{const file=join(dir,'snapshot.json');await writeFile(file,'{');assert.equal(await readActivitySnapshot(file),null);await writeFile(file,JSON.stringify(x));assert.ok((await readActivitySnapshot(file)).snapshot);}finally{await rm(dir,{recursive:true,force:true});}
+ const dir=await mkdtemp(join(tmpdir(),'activity-test-'));try{const file=join(dir,'snapshot.json');await writeFile(file,'{');assert.equal(await readActivitySnapshot(file),null);await writeFile(file,JSON.stringify(x));assert.ok((await readActivitySnapshot(file, Date.parse('2026-12-03T00:00:00Z'))).snapshot);}finally{await rm(dir,{recursive:true,force:true});}
 }
 console.log('GitHub activity validation, date boundaries, statistics and fallback checks passed.');
+
+// Exercise the actual CLI against a temporary portfolio tree. The preload exists
+// only in the child process and never touches the production refresh entry point.
+function installMock() {
+  globalThis.fetch = async (_url, options) => {
+    const mode = process.env.TEST_MODE;
+    const marker = process.env.ACTIVITY_TOKEN;
+    if (mode === 'network') throw new Error(marker);
+    const headers = { 'x-oauth-scopes': mode === 'scope' ? '' : 'read:user' };
+    if (mode === 'expired') return new Response(marker, { status: 401 });
+    if (mode === 'limit') return new Response(marker, { status: 429 });
+    if (mode === 'malformed') return new Response(marker, { headers });
+    const { variables } = JSON.parse(options.body);
+    const from = new Date(variables.from);
+    const weeks = [];
+    for (const d = new Date(from); d <= new Date(variables.to); d.setUTCDate(d.getUTCDate() + 1)) {
+      if (!weeks.length || !d.getUTCDay()) weeks.push({ contributionDays: [] });
+      weeks.at(-1).contributionDays.push({
+        date: d.toISOString().slice(0, 10), contributionCount: 1, contributionLevel: 'FIRST_QUARTILE',
+        privateMetadata: marker,
+      });
+    }
+    const totalContributions = weeks.reduce((sum, w) => sum + w.contributionDays.length, 0);
+    if (mode === 'incomplete') weeks.at(-1).contributionDays.pop();
+    const data = {
+      viewer: { login: mode === 'viewer' ? 'other' : 'akrathor18' },
+      user: {
+        login: mode === 'identity' ? 'other' : 'akrathor18',
+        contributionsCollection: { contributionCalendar: { totalContributions, weeks } },
+      },
+    };
+    return Response.json({ data, errors: mode === 'graphql' ? [{ message: marker }] : [] }, { headers });
+  };
+}
+
+const workspace = await mkdtemp(join(tmpdir(), 'activity-cli-'));
+try {
+  for (const dir of ['scripts', 'src/lib', 'public/data']) {
+    await mkdir(join(workspace, dir), { recursive: true });
+  }
+  for (const path of ['scripts/update-github-activity.mjs', 'src/lib/github-activity.js']) {
+    await copyFile(new URL('../' + path, import.meta.url), join(workspace, path));
+  }
+  const mock = join(workspace, 'mock.mjs');
+  await writeFile(mock, '(' + installMock.toString() + ')();');
+  const target = join(workspace, 'public/data/github-activity.json');
+  const previous = JSON.stringify({ ...fixture(), fetchedAt: '2024-03-18T00:00:00Z' });
+  await writeFile(target, previous);
+  const marker = 'test-only-private-marker';
+  const cases = {
+    missing: /Missing activity credential/, expired: /denied access/, limit: /rate limit/,
+    graphql: /GraphQL returned errors/, network: /network request/, malformed: /Invalid API response/,
+    scope: /scoped only/, identity: /verified contribution calendar/, viewer: /verified contribution calendar/,
+    incomplete: /invalid or incomplete snapshot/, success: /Validated and wrote/,
+  };
+  for (const [mode, message] of Object.entries(cases)) {
+    const result = spawnSync(process.execPath, ['--import', './mock.mjs', 'scripts/update-github-activity.mjs'], {
+      cwd: workspace, encoding: 'utf8',
+      env: { TEST_MODE: mode, ACTIVITY_TOKEN: mode === 'missing' ? '' : marker },
+    });
+    if (result.error) throw result.error;
+    const log = result.stdout + result.stderr;
+    assert.equal(result.status, mode === 'success' ? 0 : 1, mode);
+    assert.match(log, message);
+    assert.ok(!log.includes(marker), mode + ' leaked mock metadata');
+    const saved = await readFile(target, 'utf8');
+    if (mode === 'success') {
+      const snapshot = validateSnapshot(JSON.parse(saved));
+      assert.ok(snapshot.fetchedAt > JSON.parse(previous).fetchedAt);
+      assert.ok(snapshot.totalContributions >= 365);
+      assert.ok(!saved.includes(marker) && !saved.includes('privateMetadata'));
+    } else {
+      assert.equal(saved, previous, mode + ' modified the prior snapshot');
+    }
+  }
+} finally {
+  await rm(workspace, { recursive: true, force: true });
+}
+console.log('Isolated CLI checks passed for missing credentials, API failures, preservation and a successful refresh.');

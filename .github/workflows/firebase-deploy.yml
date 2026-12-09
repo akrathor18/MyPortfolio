@@ -4,19 +4,32 @@ on:
   push:
     branches:
       - master
+  schedule:
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build_and_deploy:
+    if: github.ref == 'refs/heads/master'
+    concurrency:
+      group: firebase-hosting-production
+      cancel-in-progress: false
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: refs/heads/master
+          persist-credentials: false
 
-      - name: Setup Node.js 20
+      - name: Setup Node.js 22
         uses: actions/setup-node@v4
         with:
-          node-version: '20.11.1'
+          node-version: '22'
           cache: 'npm'
 
       - name: Verify Node.js version
@@ -25,8 +38,16 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Refresh contribution calendar
+        run: npm run update:github-activity
+        env:
+          ACTIVITY_TOKEN: ${{ secrets.GITHUB_ACTIVITY_TOKEN }}
+
       - name: Lint source
         run: npm run lint
+
+      - name: Test contribution activity
+        run: npm run test:github-activity
 
       - name: Build Next.js site
         run: npm run build
@@ -41,4 +62,3 @@ jobs:
         run: firebase deploy --only hosting
         env:
           FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
-          ACTIVITY_TOKEN: ${{ secrets.ACTIVITY_TOKEN }}

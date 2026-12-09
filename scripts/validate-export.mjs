@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { validateSnapshot } from '../src/lib/github-activity.js';
 import { join } from 'node:path';
 
 const expectedSlugs = ['studyhub', 'chatspark', 'urbanmart', 'inventlab', 'shophub'];
@@ -32,6 +33,17 @@ assert.deepEqual(projects.map(project => project.id).sort(), [...expectedSlugs].
 assert.deepEqual(projectsData.map(project => project.id).sort(), [...expectedSlugs].sort());
 
 const home = readArtifact('/index.html');
+const activityPath = '/data/github-activity.json';
+if (process.argv.includes('--exact-case') || existsSync('public' + activityPath)) {
+  const snapshotText = readFileSync('public' + activityPath, 'utf8');
+  const snapshot = validateSnapshot(JSON.parse(snapshotText));
+  assert.ok(readArtifact(activityPath) === snapshotText, 'Exported activity differs from build input.');
+  const updated = new Date(snapshot.fetchedAt).toLocaleString('en-IN', {
+    dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kolkata',
+  });
+  assert.ok(home.includes(updated) && home.includes(snapshot.range.end) && home.includes('gh-desktop-calendar'),
+    'Homepage is missing the refreshed calendar or timestamp.');
+}
 const notFound = readArtifact('/404.html');
 assert.match(notFound, /<h1[^>]*>404<\/h1>/);
 assert.match(notFound, /Page Not Found/);

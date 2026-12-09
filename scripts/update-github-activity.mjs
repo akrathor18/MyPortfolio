@@ -6,17 +6,21 @@ import { validateSnapshot } from '../src/lib/github-activity.js';
 const output = fileURLToPath(new URL('../public/data/github-activity.json', import.meta.url));
 const token = process.env.ACTIVITY_TOKEN;
 
+class RefreshError extends Error {}
+
 if (!token) {
-  console.error('Set ACTIVITY_TOKEN in the local process environment before refreshing GitHub activity.');
+  console.error('Missing activity credential. Configure GITHUB_ACTIVITY_TOKEN in Actions or ACTIVITY_TOKEN locally.');
   process.exitCode = 1;
 } else {
   try {
     const end = new Date();
-    end.setUTCHours(0, 0, 0, 0);
+
     const start = new Date(end);
+    start.setUTCHours(0, 0, 0, 0);
     start.setUTCFullYear(start.getUTCFullYear() - 1);
     start.setUTCDate(start.getUTCDate() + 1);
     const query = `query Activity($login: String!, $from: DateTime!, $to: DateTime!) {
+      viewer { login }
       user(login: $login) {
         login
         contributionsCollection(from: $from, to: $to) {
@@ -32,12 +36,24 @@ if (!token) {
       headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({ query, variables: { login: 'akrathor18', from: start.toISOString(), to: end.toISOString() } }),
       signal: AbortSignal.timeout(15000),
-    });
-    if (!response.ok) throw new Error(`GitHub request failed with HTTP ${response.status}.`);
+    }).catch(() => { throw new RefreshError('GitHub network request failed or timed out.'); });
+    if (response.status === 429 || response.status === 403 && response.headers.get('x-ratelimit-remaining') === '0') {
+      throw new RefreshError('GitHub rate limit reached. Retry later.');
+    }
+    if (response.status === 401 || response.status === 403) {
+      throw new RefreshError('GitHub denied access. Check token expiration, permissions and rate limits.');
+    }
+    if (!response.ok) throw new RefreshError(`GitHub request failed with HTTP ${response.status}.`);
+    if (response.headers.get('x-oauth-scopes')?.trim() !== 'read:user') {
+      throw new RefreshError('Use an owner classic token scoped only to read:user.');
+    }
     const body = await response.json();
-    if (body.errors?.length) throw new Error('GitHub GraphQL returned errors.');
+    if (body.errors?.length) {
+      const limited = body.errors.some(error => error?.type === 'RATE_LIMITED');
+      throw new RefreshError(limited ? 'GitHub rate limit reached. Retry later.' : 'GitHub GraphQL returned errors.');
+    }
     const calendar = body.data?.user?.contributionsCollection?.contributionCalendar;
-    if (body.data?.user?.login !== 'akrathor18' || !calendar) throw new Error('GitHub returned no verified contribution calendar.');
+    if (body.data?.viewer?.login !== 'akrathor18' || body.data?.user?.login !== 'akrathor18' || !calendar) throw new RefreshError('GitHub returned no verified contribution calendar.');
     const weeks = calendar.weeks.map(week => week.contributionDays.map(day => ({
       date: day.date,
       count: day.contributionCount,
@@ -52,7 +68,11 @@ if (!token) {
       totalContributions: calendar.totalContributions,
       weeks,
     };
-    validateSnapshot(snapshot);
+    try {
+      validateSnapshot(snapshot);
+    } catch {
+      throw new RefreshError('GitHub returned an invalid or incomplete snapshot.');
+    }
     await mkdir(dirname(output), { recursive: true });
     const temporary = output + `.tmp-${process.pid}`;
     try {
@@ -63,13 +83,13 @@ if (!token) {
     }
     console.log(`Validated and wrote GitHub activity snapshot (${Buffer.byteLength(JSON.stringify(snapshot))} bytes).`);
   } catch (error) {
-    console.error(`GitHub activity refresh failed: ${error.message}`);
+    console.error(`GitHub activity refresh failed: ${error instanceof RefreshError ? error.message : 'Invalid API response or snapshot write failure.'}`);
     try {
       const previous = JSON.parse(await readFile(output, 'utf8'));
       validateSnapshot(previous);
-      console.error(`Retained the previous valid snapshot fetched at ${previous.fetchedAt}.`);
+      console.error('Retained the previous valid snapshot.');
     } catch {
-      console.error('No previous valid snapshot is available. The portfolio will show the unavailable state.');
+      console.error('No previous valid snapshot is available.');
     }
     process.exitCode = 1;
   }

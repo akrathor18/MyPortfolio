@@ -4,6 +4,13 @@ Record significant changes under Added, Changed, Fixed, Removed or Security. Inc
 
 ## Unreleased
 
+### Phase 5.2 daily GitHub activity
+
+- Extended the Firebase release job with daily and manual triggers, a shared production lock, a single-step activity credential and a mandatory refresh on every release.
+- Added contiguous range validation, isolated CLI failure and preservation tests, and verification of the JSON and rendered calendar in the static export.
+- An isolated live request reached GitHub. The local credential did not report the required single scope, and the refresh stopped before writing. An owner token scoped only to `read:user` is required for activation.
+- Windows lint, activity tests and workflow configuration checks passed. A clean temporary copy completed npm ci, the credential-free production build, and export validation for all five project routes and 56 assets. A deliberately mismatched export failed validation with exit 1. Both live activity JSON and homepage responses reported a one-hour cache lifetime. Hosted dispatch, scheduled execution, Linux exact-case behavior and post-deploy visibility await the owner's first approved release.
+
 ### Phase 5 case-study audit
 
 - Reconciled InventLab and ShopHub against read-only repository revisions. Removed InventLab's unsupported real-time wording and documented the difference between repository README claims and inspected API/query behavior. Confirmed ShopHub checkout is simulated and orders are stored in the browser.

@@ -16,12 +16,13 @@ Each subsequent phase requires approval before implementation. Deployment requir
 | 3 | UI/UX design planning | Completed (documentation) | Owner-approved design direction recorded, semantic tokens calculated, responsive wireframes and implementation plan prepared |
 | 4 | UI/UX implementation | Owner approved Phase 4.8. | Visual refinement complete from owner perspective. |
 | 5 | Project case study audit and completion | In progress | Verify five case studies against repository source and document claim classifications and validation status. |
+| 5.2 | Daily GitHub activity release | Implemented locally, activation awaits owner approval | Verify first master release, manual dispatch, scheduled run and live timestamp |
 | 6 | Performance, accessibility and SEO | Pending approval | Measured checks and documented limitations |
 | 7 | Final testing and deployment | Pending approval | Regression and Hosting checks, then approved release |
 
-Phase 4.5 and 4.6 received owner approval, including confirmation that the actual contribution calendar is visible. The owner approved Phase 4.8. GitHub activity refreshes remain manual. No scheduled workflow or automatic deployment was added.
+Phase 4.5 and 4.6 received owner approval, including confirmation that the actual contribution calendar is visible. The owner approved Phase 4.8. Activity refreshes were manual through Phase 4.8. Phase 5.2 prepares the daily production workflow.
 
-To repeat export validation without deploying, use a clean Linux checkout on a case-sensitive filesystem with Node.js 20.11.1. Run `npm ci`, `npm run lint`, `npm run build` and `npm run validate:export -- --exact-case`. A push to `master` triggers the production workflow.
+To repeat export validation without deploying, use a clean Linux checkout on a case-sensitive filesystem with Node.js 22. Run `npm ci`, `npm run lint`, `npm run test:github-activity`, `npm run build` and `npm run validate:export -- --exact-case`. A push to `master` triggers the production workflow.
 
 ## Pre-release technical task
 
@@ -37,7 +38,7 @@ Use the [design system](DESIGN_SYSTEM.md), [interaction specification](UI_UX.md)
 
 - Confirm official training title, dates, publishable responsibilities, availability and project metrics.
 - Phase 4.1 established the theme and typography foundations. Phase 4.2 added the shared shell and selector integration. Phase 4.3R browser testing confirmed that Space opens the mobile disclosure, Tab reaches its section links and Escape closes it with focus returned to the trigger.
-- The owner authorized aggregate contribution visibility. Confirm refresh cadence and any future scheduled publication separately.
+- The owner authorized aggregate contribution visibility. The daily cadence is approved for implementation. Production activation awaits explicit approval.
 - Keep the Gmail compose action unless the owner approves a provider-independent email action.
 - Approve any dependency upgrades or deployment infrastructure changes separately.
 

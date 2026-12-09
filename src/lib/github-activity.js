@@ -6,7 +6,7 @@ const levels = new Set(['NONE', 'FIRST_QUARTILE', 'SECOND_QUARTILE', 'THIRD_QUAR
 const datePattern = /^\d{4}-\d{2}-\d{2}$/;
 
 function validDate(value) {
-  if (!datePattern.test(value)) return false;
+  if (typeof value !== 'string' || !datePattern.test(value)) return false;
   const date = new Date(value + 'T00:00:00Z');
   return !Number.isNaN(date.valueOf()) && date.toISOString().slice(0, 10) === value;
 }
@@ -27,6 +27,7 @@ export function validateSnapshot(data, now = Date.now()) {
     for (const day of week) {
       if (!validDate(day.date) || day.date < data.range.start || day.date > data.range.end || day.date <= previous || seen.has(day.date)) throw new Error('Invalid, duplicate, or unordered calendar date.');
       if (!Number.isSafeInteger(day.count) || day.count < 0 || !levels.has(day.level)) throw new Error('Invalid contribution count or intensity.');
+      if (previous && day.date !== addDays(previous, 1)) throw new Error('Calendar contains a missing date.');
       seen.add(day.date);
       previous = day.date;
       total += day.count;
@@ -34,6 +35,7 @@ export function validateSnapshot(data, now = Date.now()) {
     if (previousWeekLast && week[0].date !== addDays(previousWeekLast, 1)) throw new Error('Calendar weeks contain a missing date.');
     previousWeekLast = week.at(-1).date;
   }
+  if (data.weeks[0][0].date !== data.range.start || previous !== data.range.end) throw new Error('Calendar does not cover the requested range.');
   if (total !== data.totalContributions || data.weeks.length < 2 || data.weeks.some((week, index) => index > 0 && index < data.weeks.length - 1 && week.length !== 7)) throw new Error('Calendar total or week boundaries do not validate.');
   return data;
 }

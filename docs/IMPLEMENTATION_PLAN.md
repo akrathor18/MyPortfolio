@@ -85,3 +85,9 @@ The baseline design can use existing packages and platform APIs. Installing `nex
 ## Phase 4.7 delivery
 
 Owner authorization brought the five engineering articles, source verification and architecture figures into this batch. The route template, static SVG and native gallery dialog share one implementation across all five URLs. Review both themes, thumbnail focus restoration, diagrams and navigation in the screenshot set before visual sign-off. Phase 4.8 awaits separate authorization.
+
+## Phase 5.2 release acceptance
+
+Use the existing Firebase job for the daily 06:30 IST run, master pushes and manual dispatch. Require a fresh validated calendar, activity tests, lint, production build and exact-case export validation before publishing. Serialize all releases from checkout through Firebase deployment. A failed refresh blocks the release and preserves the live snapshot. The [owner runbook](../README.md#github-activity-releases) covers credentials, activation and recovery.
+
+Before activation, exercise success and failure in temporary workspaces and compare the generated export with its source snapshot. After approval, verify an Actions run on Linux, the first scheduled run, and the public timestamp after Firebase publication. Confirm a later ordinary push also advances the timestamp. Phase 6 requires separate approval.
