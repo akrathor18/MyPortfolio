@@ -9,7 +9,7 @@ const token = process.env.ACTIVITY_TOKEN;
 class RefreshError extends Error {}
 
 if (!token) {
-  console.error('Missing activity credential. Configure GITHUB_ACTIVITY_TOKEN in Actions or ACTIVITY_TOKEN locally.');
+  console.error('Missing activity credential. Configure ACTIVITY_TOKEN in the repository Actions secrets or local environment.');
   process.exitCode = 1;
 } else {
   try {

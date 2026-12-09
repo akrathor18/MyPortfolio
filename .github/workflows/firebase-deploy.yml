@@ -41,7 +41,7 @@ jobs:
       - name: Refresh contribution calendar
         run: npm run update:github-activity
         env:
-          ACTIVITY_TOKEN: ${{ secrets.GITHUB_ACTIVITY_TOKEN }}
+          ACTIVITY_TOKEN: ${{ secrets.ACTIVITY_TOKEN }}
 
       - name: Lint source
         run: npm run lint
