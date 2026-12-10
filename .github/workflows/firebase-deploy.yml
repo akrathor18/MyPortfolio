@@ -39,17 +39,9 @@ jobs:
         run: npm ci
 
       - name: Refresh contribution calendar
-        id: refresh
-        continue-on-error: true
         run: npm run update:github-activity
         env:
           ACTIVITY_TOKEN: ${{ secrets.ACTIVITY_TOKEN }}
-
-      - name: Select validated calendar for release
-        id: calendar
-        run: node scripts/select-release-calendar.mjs
-        env:
-          REFRESH_OUTCOME: ${{ steps.refresh.outcome }}
 
       - name: Lint source
         run: npm run lint
@@ -64,11 +56,9 @@ jobs:
         run: npm run validate:export -- --exact-case
 
       - name: Install Firebase CLI
-        if: steps.calendar.outputs.deploy == 'true'
         run: npm install -g firebase-tools
 
-      - name: Deploy to Firebase Hosting (${{ steps.calendar.outputs.source }} calendar)
-        if: steps.calendar.outputs.deploy == 'true'
+      - name: Deploy to Firebase Hosting
         run: firebase deploy --only hosting
         env:
           FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}

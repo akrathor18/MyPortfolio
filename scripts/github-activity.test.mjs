@@ -37,25 +37,11 @@ console.log('GitHub activity validation, date boundaries, statistics and fallbac
 // Exercise the actual CLI against a temporary portfolio tree. The preload exists
 // only in the child process and never touches the production refresh entry point.
 function installMock() {
-  globalThis.fetch = async (url, options) => {
+  globalThis.fetch = async (_url, options) => {
     const mode = process.env.TEST_MODE;
     const marker = process.env.ACTIVITY_TOKEN;
     if (mode === 'network') throw new Error(marker);
-    const scopesByMode = {
-      scope: '', excessive: ' repo , read:user ', broader: 'user', unknown: marker,
-      normalized: ' read:user , read:user ', missingScopes: null, restVerified: null,
-      restExcess: null, restDenied: null, restEmpty: null,
-    };
-    let scopes = Object.hasOwn(scopesByMode, mode) ? scopesByMode[mode] : 'read:user';
-    if (url === 'https://api.github.com/user') {
-      if (options.method !== 'HEAD' || options.headers.Authorization !== 'Bearer ' + marker) throw new Error(marker);
-      if (mode === 'restDenied') return new Response(null, { status: 401 });
-      const restScopes = { missingScopes: null, restVerified: 'read:user', restExcess: 'repo, read:user', restEmpty: '' };
-      if (!Object.hasOwn(restScopes, mode)) throw new Error(marker);
-      scopes = restScopes[mode];
-      return new Response(null, { headers: scopes === null ? {} : { 'x-oauth-scopes': scopes } });
-    }
-    const headers = scopes === null ? {} : { 'x-oauth-scopes': scopes };
+    const headers = { 'x-oauth-scopes': mode === 'scope' ? '' : 'read:user' };
     if (mode === 'expired') return new Response(marker, { status: 401 });
     if (mode === 'limit') return new Response(marker, { status: 429 });
     if (mode === 'malformed') return new Response(marker, { headers });
@@ -95,32 +81,25 @@ try {
   const target = join(workspace, 'public/data/github-activity.json');
   const previous = JSON.stringify({ ...fixture(), fetchedAt: '2024-03-18T00:00:00Z' });
   await writeFile(target, previous);
-  const marker = 'ghp_test-only-private-marker';
+  const marker = 'test-only-private-marker';
   const cases = {
     missing: /Missing activity credential/, expired: /denied access/, limit: /rate limit/,
     graphql: /GraphQL returned errors/, network: /network request/, malformed: /Invalid API response/,
-    missingScopes: /REST X-OAuth-Scopes: missing/, restEmpty: /REST X-OAuth-Scopes: empty/,
-    restVerified: /REST X-OAuth-Scopes: read:user/, restDenied: /denied access/,
-    restExcess: /REST X-OAuth-Scopes: read:user, repo/, excessive: /GraphQL X-OAuth-Scopes: read:user, repo/,
-    normalized: /GraphQL X-OAuth-Scopes: read:user\./, unknown: /unrecognized scope/, broader: /scoped only/,
-    wrongType: /classic personal access token/, scope: /GraphQL X-OAuth-Scopes: empty/, identity: /verified contribution calendar/, viewer: /verified contribution calendar/,
+    scope: /scoped only/, identity: /verified contribution calendar/, viewer: /verified contribution calendar/,
     incomplete: /invalid or incomplete snapshot/, success: /Validated and wrote/,
   };
   for (const [mode, message] of Object.entries(cases)) {
-    await writeFile(target, previous);
-    const success = ['success', 'normalized', 'restVerified'].includes(mode);
-    const credential = mode === 'wrongType' ? 'unsupported-marker' : marker;
     const result = spawnSync(process.execPath, ['--import', './mock.mjs', 'scripts/update-github-activity.mjs'], {
       cwd: workspace, encoding: 'utf8',
-      env: { TEST_MODE: mode, ACTIVITY_TOKEN: mode === 'missing' ? '' : credential },
+      env: { TEST_MODE: mode, ACTIVITY_TOKEN: mode === 'missing' ? '' : marker },
     });
     if (result.error) throw result.error;
     const log = result.stdout + result.stderr;
-    assert.equal(result.status, success ? 0 : 1, mode);
+    assert.equal(result.status, mode === 'success' ? 0 : 1, mode);
     assert.match(log, message);
-    assert.ok(!log.includes(credential), mode + ' leaked mock metadata');
+    assert.ok(!log.includes(marker), mode + ' leaked mock metadata');
     const saved = await readFile(target, 'utf8');
-    if (success) {
+    if (mode === 'success') {
       const snapshot = validateSnapshot(JSON.parse(saved));
       assert.ok(snapshot.fetchedAt > JSON.parse(previous).fetchedAt);
       assert.ok(snapshot.totalContributions >= 365);
@@ -133,60 +112,3 @@ try {
   await rm(workspace, { recursive: true, force: true });
 }
 console.log('Isolated CLI checks passed for missing credentials, API failures, preservation and a successful refresh.');
-
-// Exercise the release step with real files and a simulated public Hosting endpoint.
-const release = await mkdtemp(join(tmpdir(), 'activity-release-'));
-try {
-  const preload = join(release, 'hosting.mjs');
-  await writeFile(preload, `globalThis.fetch = async (url, options) => {
-    if (url.origin !== 'https://ashish-codes.web.app' || url.pathname !== '/data/github-activity.json'
-        || !url.searchParams.has('release_check') || options.cache !== 'no-store'
-        || options.headers) throw new Error('Unexpected Hosting request');
-    return new Response(process.env.LIVE_BODY, {status: Number(process.env.LIVE_STATUS)});
-  };`);
-  const old = JSON.stringify({ ...fixture(), fetchedAt: '2024-04-01T00:00:00Z' });
-  const newer = JSON.stringify({ ...fixture(), fetchedAt: '2024-05-01T00:00:00Z' }, null, 2) + '\n';
-  const invalid = JSON.stringify({ ...JSON.parse(newer), totalContributions: 999 });
-  const cases = [
-    // outcome, event, workspace bytes, Hosting bytes/status, selected source, deploy
-    ['success', 'push', newer, old, 'refreshed', true],
-    ['success', 'push', old, newer, 'deployed', true],
-    ['failure', 'push', old, newer, 'deployed', true],
-    ['failure', 'workflow_dispatch', newer, old, 'repository', true],
-    ['failure', 'push', null, newer, 'deployed', true],
-    ['failure', 'push', invalid, newer, 'deployed', true],
-    ['failure', 'push', newer, 404, 'repository', true],
-    ['failure', 'schedule', old, newer, 'deployed', false],
-    ['failure', 'schedule', newer, newer, 'deployed', false],
-    ['failure', 'schedule', newer, old, 'repository', true],
-    ['failure', 'push', null, 404, null],
-    ['failure', 'push', invalid, 404, null],
-    ['failure', 'push', newer, 503, null],
-    ['failure', 'push', newer, invalid, null],
-  ];
-  const step = new URL('./select-release-calendar.mjs', import.meta.url);
-  const { fileURLToPath } = await import('node:url');
-  for (const [outcome, event, input, live, source, deploy] of cases) {
-    const path = join(release, 'public/data/github-activity.json');
-    const output = join(release, 'output');
-    await mkdir(join(release, 'public/data'), { recursive: true });
-    await rm(path, { force: true });
-    if (input !== null) await writeFile(path, input);
-    await writeFile(output, '');
-    const result = spawnSync(process.execPath, ['--import', './hosting.mjs', fileURLToPath(step)], {
-      cwd: release, encoding: 'utf8',
-      env: { REFRESH_OUTCOME: outcome, GITHUB_EVENT_NAME: event, GITHUB_OUTPUT: output,
-        LIVE_STATUS: typeof live === 'number' ? String(live) : '200', LIVE_BODY: typeof live === 'string' ? live : '' },
-    });
-    if (result.error) throw result.error;
-    assert.equal(result.status, source ? 0 : 1, result.stderr);
-    assert.equal(await readFile(output, 'utf8'), source ? `deploy=${deploy}\nsource=${source}\n` : '');
-    if (source) {
-      assert.equal(await readFile(path, 'utf8'), source === 'deployed' ? live : input);
-      assert.equal(result.stderr.includes('::warning::'), outcome === 'failure');
-    }
-  }
-} finally {
-  await rm(release, { recursive: true, force: true });
-}
-console.log('Release checks passed for refresh, fallback, rollback protection, scheduled skips and blocked deployments.');

@@ -30,15 +30,7 @@ GitHub Actions validates exact casing on Linux before deploying to Firebase Host
 
 ## GitHub activity releases
 
-The production workflow refreshes the calendar on pushes to `master`, on manual dispatch from `master`, and daily at 06:30 IST (01:00 UTC, `0 1 * * *`). GitHub may delay scheduled runs. Every run attempts a refresh, selects a validated calendar, runs lint and activity tests, builds the site and checks the export before any Firebase deployment. Local `npm run build` reads the available snapshot without a GitHub credential.
-
-### Calendar selection during release
-
-While holding the production release lock, the workflow compares the validated workspace calendar with a cache-busted read of the public Firebase snapshot. The later retrieval time wins. Hosting wins ties. Only a 404 establishes that Hosting has no calendar. An unreadable or invalid Hosting response stops the release because the workflow cannot verify what it would replace.
-
-- A successful refresh normally publishes the refreshed calendar.
-- A failed refresh logs a warning. Push and manual releases may use the newest validated saved calendar, including its original bytes, counts and retrieval time. A scheduled run skips Firebase deployment when Hosting already serves that calendar. It can deploy a newer saved calendar or restore one when Hosting returns 404.
-- If neither source supplies a valid calendar, the release stops. Lint, tests, build and export checks remain required for every deployment. The selection step logs the source and timestamp. The deploy step also names the source.
+The production workflow refreshes the calendar on pushes to `master`, on manual dispatch from `master`, and daily at 06:30 IST (01:00 UTC, `0 1 * * *`). GitHub may delay scheduled runs. Each release refreshes in its runner workspace, runs lint and activity tests, builds the static site, validates the export, then deploys it to Firebase. Local `npm run build` reads the available snapshot without a GitHub credential.
 
 ### Owner activation and rotation
 
@@ -51,9 +43,8 @@ While holding the production release lock, the workflow compares the validated w
 ### Troubleshooting a missed refresh
 
 - **Missing credential or denied access**. Check the repository secret name, token expiration, owner and scope. Keep `repo` unchecked. The workflow supplies the existing script's `ACTIVITY_TOKEN` variable only during refresh.
-- **Scope validation failure**. The refresh log reports whether GitHub supplied the granted-scope header, returned it empty, or listed permissions. Only recognized permission names are printed. If GraphQL omits the header, the script checks the same credential using an authenticated REST `HEAD /user`. An empty list, any additional scope, or missing evidence from both endpoints rejects the refresh and invokes calendar selection. For excess permissions, replace the secret with an owner classic PAT granting only `read:user`. HTTP 401 means GitHub rejected authentication before scope verification. [GitHub scope headers](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps)
 - **Rate limit, network or GraphQL failure**. Allow the limit to reset or GitHub to recover, then run the workflow on `master`. For a persistent identity or calendar validation failure, check the token owner and the returned calendar contract. Errors omit upstream response bodies.
-- **Lint, test, build or export failure**. Open the first failed step, fix its cause and rerun. The previously deployed release continues serving its original timestamp.
+- **Lint, test, build or export failure**. Open the first failed step, fix its cause and rerun. The previously deployed release continues serving its original timestamp. An expired activity credential also blocks push releases until rotated.
 - **Schedule missing**. Check the default branch and Actions status. GitHub can delay top-of-hour jobs and can disable schedules after 60 days of inactivity in a public repository. Re-enable the workflow if needed. [GitHub scheduled events](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
 - **Old calendar after success**. Reload the homepage and JSON with browser cache bypassed. Both live endpoints returned `Cache-Control: max-age=3600` during implementation. Firebase clears static CDN content on redeploy, while a browser may reuse a previously cached response for up to one hour. [Firebase cache behavior](https://firebase.google.com/docs/hosting/manage-cache)
 

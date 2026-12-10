@@ -4,14 +4,6 @@ Record significant changes under Added, Changed, Fixed, Removed or Security. Inc
 
 ## Unreleased
 
-### Calendar fallback during production releases
-
-- Select the newest validated workspace or deployed snapshot under the release lock. Preserve saved calendar bytes and skip scheduled fallback deployments when Hosting already has the newest snapshot.
-
-### Phase 5.2 refresh credential diagnostics
-
-- Parse comma-separated granted scopes, report sanitized scope metadata and verify via authenticated REST when GraphQL omits the header. Both paths require exactly the owner classic PAT permission `read:user`.
-
 ### Phase 5.2 daily GitHub activity
 
 - Extended the Firebase release job with daily and manual triggers, a shared production lock, a single-step activity credential and a mandatory refresh on every release.
